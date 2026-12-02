@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="English for Marketing — Units 1–5: the marketing mix, SWOT analysis, marketing strategy and the marketing plan, and marketing ethics. An interactive vocabulary workbook for marketing professionals.">
-<title>English for Marketing — The marketing mix</title>
+<meta name="description" content="English for Marketing — Units 1–7: the marketing mix, SWOT analysis, marketing strategy and the marketing plan, marketing ethics, the market environment and legal aspects of marketing. An interactive vocabulary workbook for marketing professionals.">
+<title>English for Marketing — The market environment</title>
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
@@ -847,6 +847,175 @@
   .case-card p:last-child{ margin-bottom:0; }
   .case-card .blank{ min-width:120px; }
 
+  /* Micro / macro choice table (6.1) */
+  .mcq-table{ min-width:640px; }
+  .mcq-table th.opt-cell,.mcq-table td.opt-cell{ text-align:center; width:104px; vertical-align:middle; }
+  .mcq-table td.opt-cell .choice-pill{ min-width:66px; text-align:center; }
+  .mcq-table td.stmt-cell{ width:auto; }
+  .mcq-table th.rowno,.mcq-table td.rowno{ width:36px; }
+  .mcq-table td.rowno{ font-family:"IBM Plex Mono",monospace; font-size:.85rem; color:var(--ink-faint); }
+
+  /* Stack the micro / macro table into readable cards on narrow screens */
+  @media (max-width:620px){
+    .mcq-table{ min-width:0; display:block; }
+    .mcq-table thead{ display:none; }
+    .mcq-table tr{ display:block; border-bottom:1px solid var(--line); padding:4px 0; }
+    .mcq-table tr:last-child{ border-bottom:none; }
+    .mcq-table th,.mcq-table td{ display:block; border:none; padding:7px 14px; }
+    .mcq-table td.rowno{ padding:12px 14px 0; }
+    .mcq-table td.stmt-cell{ padding-top:0; }
+    .mcq-table td.opt-cell{ width:auto; text-align:left; padding-left:14px; }
+    .mcq-table td.opt-cell .choice-pill{ min-width:0; }
+  }
+
+  /* STEP analysis panel (6B) */
+  .step-panel{
+    background:var(--paper);
+    border:1px solid var(--line-strong);
+    border-radius:10px;
+    padding:20px 24px;
+    margin:22px 0 10px;
+    box-shadow:0 2px 12px rgba(18,48,74,.07);
+  }
+  .step-group{ margin:0 0 18px; }
+  .step-group:last-child{ margin-bottom:0; }
+  .step-group h4{
+    margin:0 0 9px;
+    font-family:"Poppins",sans-serif;
+    font-weight:700;
+    font-size:.86rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--navy-fill);
+    border-bottom:2px solid var(--yellow);
+    padding-bottom:5px;
+    display:inline-block;
+  }
+  .step-group ul{ list-style:none; margin:0; padding:0; }
+  .step-group li{
+    position:relative;
+    padding-left:16px;
+    font-size:.95rem;
+    line-height:1.62;
+    margin-bottom:3px;
+  }
+  .step-group li::before{ content:"▪"; position:absolute; left:0; color:var(--navy-mid); }
+  .step-group li strong{ font-weight:600; color:var(--navy-fill); }
+  .step-figure{ float:right; width:106px; margin:0 0 8px 18px; }
+  .step-figure img{ width:100%; height:auto; display:block; border-radius:6px; }
+  .step-panel::after{ content:""; display:block; clear:both; }
+
+  /* Legal definitions (7A) — plain text, no card chrome */
+  .ip-symbol{
+    font-family:"Poppins",sans-serif;
+    font-size:1.15rem;
+    line-height:1;
+    color:var(--navy-fill);
+    vertical-align:-1px;
+  }
+  .ip-item{ white-space:nowrap; }
+  .quote-attrib{ font-size:.85rem; color:var(--ink-faint); font-style:normal; }
+
+  /* WWF panda card (7.1) */
+  .wwf-card{
+    display:flex;
+    gap:22px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .wwf-logo{ flex:0 0 116px; }
+  .wwf-logo img{ width:100%; height:auto; display:block; }
+  .wwf-text{ flex:1 1 320px; font-size:.98rem; line-height:1.85; }
+  .wwf-text h4{
+    margin:0 0 10px;
+    font-family:"Poppins",sans-serif;
+    font-size:1.08rem;
+    font-weight:700;
+    color:var(--navy-fill);
+  }
+  .wwf-text p{ margin:0 0 10px; }
+  .wwf-text p:last-child{ margin-bottom:0; }
+  .wwf-text .blank{ min-width:120px; }
+
+  /* Three-column sentence builder (7.2) */
+  .sel-list{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .sel-row{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:13px 16px;
+  }
+  .sel-parts{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .sel-parts .qnum{ font-family:"IBM Plex Mono",monospace; color:var(--ink-faint); font-size:.85rem; flex:0 0 20px; }
+  .sel-parts select{
+    font-family:"Inter",sans-serif;
+    font-size:.95rem;
+    padding:6px 9px;
+    border:1.5px solid var(--line-strong);
+    border-radius:5px;
+    background:var(--paper);
+    color:var(--ink);
+    flex:1 1 210px;
+    min-width:0;
+    max-width:100%;
+  }
+  .sel-parts select:focus{ outline:2px solid var(--navy-mid); outline-offset:1px; }
+  .sel-parts select.correct{ border-color:var(--good); background:var(--good-bg); }
+  .sel-parts select.incorrect{ border-color:var(--bad); background:var(--bad-bg); }
+  .sel-preview{
+    margin-top:9px;
+    padding-left:30px;
+    font-size:.93rem;
+    line-height:1.7;
+    color:var(--ink-soft);
+  }
+  .sel-preview .hint{ color:var(--ink-faint); font-style:italic; }
+
+  /* Newspaper report (7.3) */
+  .news-panel{
+    background:var(--paper);
+    border:1px solid var(--line-strong);
+    border-radius:8px;
+    padding:22px 24px;
+    margin:18px 0 6px;
+    box-shadow:0 2px 12px rgba(18,48,74,.08);
+  }
+  .news-head{ border-bottom:3px double var(--line-strong); padding-bottom:10px; margin-bottom:16px; }
+  .news-head h4{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    font-size:1.24rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    color:var(--ink);
+  }
+  .news-head .byline{ font-size:.85rem; color:var(--ink-faint); margin-top:5px; }
+  .news-cols{ display:grid; grid-template-columns:1.1fr 1fr; gap:28px; }
+  @media (max-width:780px){ .news-cols{ grid-template-columns:1fr; } }
+  .news-lead{ font-size:.97rem; line-height:1.8; margin:0 0 16px; }
+  .news-item{ margin:0 0 15px; padding-left:38px; position:relative; font-size:.94rem; line-height:1.75; }
+  .news-item:last-child{ margin-bottom:0; }
+  .news-item .tag{
+    position:absolute;
+    left:0;
+    top:0;
+    font-family:"IBM Plex Mono",monospace;
+    font-weight:600;
+    color:var(--navy-fill);
+  }
+  .news-item p{ margin:0; }
+  .news-answers h5{
+    margin:0 0 12px;
+    font-size:.92rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--navy-fill);
+    font-family:"Poppins",sans-serif;
+    font-weight:700;
+  }
+  .news-item .blank{ min-width:110px; }
+
   /* Over to you */
   .over-to-you{
     margin-top:46px;
@@ -914,6 +1083,14 @@
       <a class="contents-card" href="#unit5">
         <span class="contents-num">5</span>
         <span class="contents-text"><strong>Marketing ethics</strong><span>Social marketing, CSR, green marketing</span></span>
+      </a>
+      <a class="contents-card" href="#unit6">
+        <span class="contents-num">6</span>
+        <span class="contents-text"><strong>The market environment</strong><span>Micro and macro factors; STEP analysis</span></span>
+      </a>
+      <a class="contents-card" href="#unit7">
+        <span class="contents-num">7</span>
+        <span class="contents-text"><strong>Legal aspects of marketing</strong><span>Intellectual property, copyright, the Consumer Protection Act</span></span>
       </a>
     </div>
   </div>
@@ -1522,7 +1699,7 @@
         </li>
         <li>
           <span class="qnum">6</span>
-          <span class="replace-sentence">A war of prices has <u>weakened</u> our profitability.</span>
+          <span class="replace-sentence">A <u>war of prices</u> has weakened our profitability.</span>
           <span class="replace-arrow">&rarr;</span>
           <input class="blank" type="text" data-idx="5" autocomplete="off">
         </li>
@@ -1947,9 +2124,411 @@
   </div>
   </section>
 
+  <!-- ============ UNIT 6 ============ -->
+  <section id="unit6">
+
+    <div class="unit-hero">
+      <div class="unit-hero-inner">
+        <div class="unit-badge">6</div>
+        <div>
+          <p class="kicker">Unit 6</p>
+          <h1>The market environment</h1>
+        </div>
+      </div>
+    </div>
+
+  <div class="wrap">
+
+    <div class="sec-head"><div class="badge">A</div><h2>The micro environment</h2></div>
+    <p class="lede">Learnmarketing.net provides information for marketing students. Its website says the following about the <strong>micro environment</strong>:</p>
+
+    <div class="site-window">
+      <div class="site-chrome">
+        <span class="site-dots"><span></span><span></span><span></span></span>
+        <span class="site-buttons"><span>&#9664;</span><span>&#9654;</span><span>&#8635;</span><span>+</span></span>
+        <span class="site-url">http://www.learnmarketing.net</span>
+        <span class="site-search">&#9906;</span>
+      </div>
+      <div class="site-body">
+        <p>The following factors have a direct impact on the company and its <strong>stakeholders</strong>: consumers, employees, shareholders and suppliers. The company has an influence over these factors.</p>
+        <div class="table-scroll">
+          <table class="data-table micro-table">
+            <tbody>
+              <tr>
+                <th scope="row">consumers</th>
+                <td>A company must <strong>understand consumer needs</strong> and meet them.</td>
+              </tr>
+              <tr>
+                <th scope="row">competitors</th>
+                <td>You must <strong>differentiate your brand from your competitors&rsquo;</strong>.</td>
+              </tr>
+              <tr>
+                <th scope="row">employees</th>
+                <td>Employing the right people and keeping them motivated is essential. <strong>Training and development</strong> play a key role in the service sector.</td>
+              </tr>
+              <tr>
+                <th scope="row">media</th>
+                <td><strong>Positive or adverse</strong> (negative) <strong>media attention</strong> can seriously affect an organization. <strong>Consumer programmes</strong> on TV and <strong>consumer magazines</strong> that people read have a powerful effect on the marketplace.</td>
+              </tr>
+              <tr>
+                <th scope="row">shareholders</th>
+                <td>It is important to <strong>satisfy shareholders&rsquo; needs</strong> without harming the brand in the long term.</td>
+              </tr>
+              <tr>
+                <th scope="row">suppliers</th>
+                <td>Changes in the price or quality of raw <strong>materials</strong> &ndash; for example wood, or metals &ndash; will affect the marketing mix. <strong>Good relations with</strong> suppliers will make business easier.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head"><div class="badge">B</div><h2>The macro environment: STEP analysis</h2></div>
+    <p class="lede">A STEP analysis (also known as a PEST analysis) looks at <strong>sociological</strong>, <strong>technological</strong>, <strong>economic</strong> and <strong>political</strong> factors in the market environment on a <strong>macro level</strong> &ndash; often looking at a particular country or region. The relationship between the company and these factors is indirect. This is a STEP analysis for an online supermarket in Britain.</p>
+
+    <div class="step-panel">
+      <div class="step-group">
+        <h4>Sociological factors</h4>
+        <figure class="step-figure">
+          <img src="images/trolley.png" alt="Shopping trolley icon representing the online supermarket in Britain.">
+        </figure>
+        <ul>
+          <li><strong>Dominant religions:</strong> Mainly Christian, with significant minorities in some regions.</li>
+          <li>Special diets in some areas.</li>
+          <li><strong>Leisure activities:</strong> Watching TV, cooking, socializing.</li>
+          <li><strong>Gender roles:</strong> Now that younger men shop as much as women, we need to target both sexes equally.</li>
+          <li><strong>Birth rates:</strong> Birth rates are continuing to decline, with fewer babies born every year.</li>
+          <li><strong>Average life expectancy:</strong> This is increasing so we should think about products for older customers.</li>
+          <li><strong>Attitudes to foreign products:</strong> Consumers like to experiment with foreign food and drink.</li>
+          <li><strong>Opinions on environmental issues:</strong> We should use only recyclable packaging and hybrid-fuel delivery vans.</li>
+        </ul>
+      </div>
+
+      <div class="step-group">
+        <h4>Technological factors</h4>
+        <p>Innovation and technological advances:</p>
+        <ul>
+          <li><strong>Production:</strong> New product lines and product types are continually coming onto the market.</li>
+          <li><strong>Offer:</strong> We now offer a new service &ndash; ordering by mobile phone.</li>
+          <li><strong>Distribution:</strong> Online ordering has changed the way supermarkets operate. We no longer need actual shops.</li>
+          <li><strong>Communication with consumers:</strong> Broadband internet connections make it possible to include more product photos on our site. We could even think about adding video.</li>
+        </ul>
+      </div>
+
+      <div class="step-group">
+        <h4>Economic factors</h4>
+        <p>The economic forecast is good:</p>
+        <ul>
+          <li><strong>Interest rates:</strong> stable at 5%</li>
+          <li><strong>Unemployment rate:</strong> less than 9% of people are out of work</li>
+          <li><strong>GDP (Gross Domestic Product):</strong> growing steadily</li>
+        </ul>
+      </div>
+
+      <div class="step-group">
+        <h4>Political factors</h4>
+        <ul>
+          <li><strong>Political stability:</strong> Very good. Consumers feel relaxed about the political situation and ready to use consumer credit.</li>
+          <li><strong>New tax / business legislation:</strong> No changes to the law for our business sector in the near future.</li>
+          <li><strong>International trade agreements:</strong> We can import products from the EU without paying extra import duties.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Exercise 6.1 -->
+    <div class="exercise" id="ex16">
+      <h3><span class="exercise-num">6.1</span> Micro factors or macro factors?</h3>
+      <p class="instructions">Decide whether the following market environment characteristics are micro factors or macro factors. Look at A and B opposite to help you.</p>
+
+      <div class="table-scroll">
+        <table class="data-table mcq-table">
+          <thead>
+            <tr>
+              <th scope="col" class="rowno"></th>
+              <th scope="col">Characteristic</th>
+              <th scope="col" class="opt-cell">Micro</th>
+              <th scope="col" class="opt-cell">Macro</th>
+            </tr>
+          </thead>
+          <tbody id="ex16-body"></tbody>
+        </table>
+      </div>
+
+      <div class="exercise-controls">
+        <button class="btn" onclick="checkMcq('ex16')">Check answers</button>
+        <button class="btn secondary" onclick="revealMcq('ex16')">Reveal answers</button>
+        <button class="btn secondary" onclick="resetMcq('ex16')">Reset</button>
+        <span class="score" id="ex16-score"></span>
+      </div>
+    </div>
+
+    <!-- Exercise 6.2 -->
+    <div class="exercise" id="ex17">
+      <h3><span class="exercise-num">6.2</span> Action plans and micro factors</h3>
+      <p class="instructions">Complete the action plans (1&ndash;6) and then match them with the micro factors (a&ndash;f). Look at A opposite to help you. The first one has been done for you.</p>
+
+      <ol class="sentence-list" id="ex17-list">
+        <li>
+          <span class="qnum">1</span>
+          <span>Convince shareholders that the best way to <em>satisfy</em> their needs in the long term is to invest in research and development.</span>
+        </li>
+        <li>
+          <span class="qnum">2</span>
+          <span>Carry out market research to better <input class="blank" type="text" data-idx="1" autocomplete="off"> needs and desires.</span>
+        </li>
+        <li>
+          <span class="qnum">3</span>
+          <span>Prepare a press release for a <input class="blank" type="text" data-idx="2" autocomplete="off"> magazine about the launch of a new product.</span>
+        </li>
+        <li>
+          <span class="qnum">4</span>
+          <span>Build and maintain good <input class="blank" type="text" data-idx="3" autocomplete="off"> by always paying on time.</span>
+        </li>
+        <li>
+          <span class="qnum">5</span>
+          <span>Do a SWOT analysis to assess how to <input class="blank" type="text" data-idx="4" autocomplete="off"> your brand from your competitors&rsquo;.</span>
+        </li>
+        <li>
+          <span class="qnum">6</span>
+          <span>Implement a training and <input class="blank" type="text" data-idx="5" autocomplete="off"> plan to motivate and keep good members.</span>
+        </li>
+      </ol>
+
+      <div class="exercise-controls">
+        <button class="btn" onclick="checkExercise('ex17')">Check answers</button>
+        <button class="btn secondary" onclick="revealExercise('ex17')">Reveal answers</button>
+        <button class="btn secondary" onclick="resetExercise('ex17')">Reset</button>
+        <span class="score" id="ex17-score"></span>
+      </div>
+
+      <h4 class="subhead">Now match each action plan with the micro factor it belongs to</h4>
+      <div class="match-grid">
+        <div class="match-col">
+          <h4>Action plan</h4>
+          <div id="ex17b-match-left"></div>
+        </div>
+        <div class="match-col">
+          <h4>Micro factor</h4>
+          <div id="ex17b-match-right"></div>
+        </div>
+      </div>
+      <div class="exercise-controls">
+        <button class="btn secondary" onclick="resetMatch('ex17b')">Reset</button>
+        <span class="score" id="ex17b-score"></span>
+      </div>
+    </div>
+
+    <!-- Exercise 6.3 -->
+    <div class="exercise" id="ex18">
+      <h3><span class="exercise-num">6.3</span> STEP analysis of France</h3>
+      <p class="instructions">Complete the STEP analysis of France. Look at B opposite to help you.</p>
+
+      <div class="passage-cloze">
+        <p>France is a member of the European Union and as such has trade (1) <input class="blank" type="text" data-idx="0" autocomplete="off"> with the other members. It has one of the worst unemployment (2) <input class="blank" type="text" data-idx="1" autocomplete="off"> in Europe and the government is keen to bring this down.</p>
+        <p>France has one of the highest (3) <input class="blank" type="text" data-idx="2" autocomplete="off"> rates in Europe (1.9 children per woman) and a large proportion of French mothers go back to work, reflecting changes in (4) <input class="blank" type="text" data-idx="3" autocomplete="off"> roles. Men are almost as likely as women to do the shopping for the family and take care of the children.</p>
+        <p>The dominant (5) <input class="blank" type="text" data-idx="4" autocomplete="off"> is Catholicism, but there is a large Muslim community. The religious beliefs do not significantly affect the marketplace, except at Christmas and Easter time when the demand for Christmas trees and chocolate increases dramatically.</p>
+        <p>Internet penetration is high: most households own a computer and have high speed internet access. This has opened up new channels of (6) <input class="blank" type="text" data-idx="5" autocomplete="off"> and there are now several internet grocery stores.</p>
+        <p>Nearly all teenagers own a mobile phone and they are increasingly using SMS messages to keep in touch with their peers. Marketing campaigns are beginning to exploit this line of (7) <input class="blank" type="text" data-idx="6" autocomplete="off"> by sending SMS messages to their audience.</p>
+      </div>
+
+      <div class="exercise-controls">
+        <button class="btn" onclick="checkExercise('ex18')">Check answers</button>
+        <button class="btn secondary" onclick="revealExercise('ex18')">Reveal answers</button>
+        <button class="btn secondary" onclick="resetExercise('ex18')">Reset</button>
+        <span class="score" id="ex18-score"></span>
+      </div>
+    </div>
+
+    <div class="over-to-you">
+      <div class="over-to-you-head"><h3>Over to you</h3></div>
+      <p>Prepare a STEP analysis for the country or region you live in.</p>
+      <textarea id="notes6" placeholder="Type your notes here&hellip;"></textarea>
+      <div class="save-note">Saved automatically in this browser only &mdash; not shared with anyone.</div>
+    </div>
+
+    <div class="unit-bottom-bar">
+      <a href="#top" class="contents-chip"><span class="chip-icon">&larr;</span> Contents</a>
+    </div>
+  </div>
+  </section>
+
+  <!-- ============ UNIT 7 ============ -->
+  <section id="unit7">
+
+    <div class="unit-hero">
+      <div class="unit-hero-inner">
+        <div class="unit-badge">7</div>
+        <div>
+          <p class="kicker">Unit 7</p>
+          <h1>Legal aspects of marketing</h1>
+        </div>
+      </div>
+    </div>
+
+  <div class="wrap">
+
+    <div class="sec-head"><div class="badge">A</div><h2>Legal definitions</h2></div>
+    <p class="lede">The World Intellectual Property Organization gives the following definitions:</p>
+    <p class="lede"><strong>Intellectual property</strong> refers to creations of the mind: inventions, literary and artistic works, and symbols, names, images and designs used in commerce. Intellectual property is divided into two categories:</p>
+
+    <p class="lede"><strong>1 &nbsp;Industrial property</strong> includes <strong>patents</strong>, which give the exclusive right to make, use and sell an invention in a given geographical area; <strong>trademarks</strong> (words or symbols that differentiate a company); and <strong>industrial designs</strong>. A <strong>granted patent</strong> gives patent protection for 20 years in the UK. After that time you must <strong>renew</strong> the patent. In order to <strong>trademark</strong>, or <strong>register</strong> your trademark, you will need to complete a registration process.</p>
+
+    <p class="lede"><strong>2 &nbsp;Copyright</strong> protects literary and artistic works. Copyright protected work includes novels, plays, films, musical works, artistic works such as drawings, photographs, and architectural designs. Copyright protected work is said to be <strong>subject to copyright</strong>.</p>
+
+    <p class="lede"><b>Note:</b> the symbols used to identify intellectual property: <span class="ip-item"><b class="ip-symbol">&copy;</b> The copyright symbol</span> &nbsp;&middot;&nbsp; <span class="ip-item"><b class="ip-symbol">&trade;</b> The trademark symbol</span> &nbsp;&middot;&nbsp; <span class="ip-item"><b class="ip-symbol">&reg;</b> The registered trademark symbol</span></p>
+
+    <div class="sec-head"><div class="badge">B</div><h2>Legal problems</h2></div>
+    <p class="lede">Legal problems may arise if another person has used copyright protected work without the copyright owner&rsquo;s (or holder&rsquo;s) permission. The UK Patent Office says:</p>
+
+    <p class="lede">&lsquo;<strong>Intellectual property (IP) crimes</strong> include <strong>counterfeiting</strong> and <strong>piracy</strong>. Counterfeiting is deliberate or <strong>wilful trademark infringement</strong> and piracy is <strong>wilful copyright infringement</strong>. Infringement means reproducing copyrighted work without permission from the IP owner.&rsquo; <span class="quote-attrib">&mdash; The UK Patent Office</span></p>
+
+    <p class="lede">If a trademark or copyright holder believes that another person has made <strong>unauthorized</strong> use of a trademark or copyright, then this may lead to a <strong>lawsuit</strong>, where one company takes another to court to enforce the trademark or copyright. The <strong>infringer</strong>, the person who has broken the copyright, may have to pay <strong>damages</strong> or <strong>compensation</strong> to the trademark holder, normally financial.</p>
+
+    <p class="lede">Most company websites include a page called <strong>terms and conditions</strong> or <strong>copyright information</strong>. Visitors to the site must agree to the terms and conditions. The terms and conditions usually contain what a visitor may <strong>download</strong> or take from the web page and <strong>post</strong> or <strong>upload</strong> to the web page, and a <strong>disclaimer</strong> to say the company is not legally responsible for the misuse of its web pages.</p>
+
+    <div class="sec-head"><div class="badge">C</div><h2>The Consumer Protection Act</h2></div>
+    <p class="lede">The Consumer Protection Act is a law in the UK that protects the consumer from <strong>faulty</strong> or <strong>defective</strong> products, or products that are not as safe as they are generally expected to be. Consumers are legally <strong>entitled</strong> to goods of a <strong>satisfactory quality</strong>. Producers, suppliers and importers are <strong>liable</strong> for &ndash; that is, responsible for &ndash; the products they sell. Death, <strong>personal injury</strong> &ndash; involving physical <strong>damage</strong> to a person &ndash; and damage to <strong>private property</strong> are covered under the act.</p>
+
+    <p class="lede"><strong>Enforcement</strong> of the act &ndash; that is, making sure the act is respected &ndash; is the job of the <strong>trading standards officer</strong>. Businesses need to monitor and control their produce to make sure they are <strong>fulfilling</strong>, or carrying out, all <strong>safety regulations</strong>.</p>
+
+    <p class="lede">A central part of the law is <strong>product liability</strong>, which means that any person who is <strong>injured</strong> or physically hurt by a defective product does not have to prove a <strong>manufacturer negligent</strong> &ndash; that is, at fault &ndash; before suing, or taking the manufacturer to court.</p>
+
+    <!-- Exercise 7.1 -->
+    <div class="exercise" id="ex19">
+      <h3><span class="exercise-num">7.1</span> The WWF panda symbol</h3>
+      <p class="instructions">Complete the copyright information from the WWF-UK web page. Look at A and B opposite to help you.</p>
+
+      <div class="site-window">
+        <div class="site-chrome">
+          <span class="site-dots"><span></span><span></span><span></span></span>
+          <span class="site-buttons"><span>&#9664;</span><span>&#9654;</span><span>&#8635;</span><span>+</span></span>
+          <span class="site-url">http://www.wwf.org.net</span>
+          <span class="site-search">&#9906;</span>
+        </div>
+        <div class="site-body">
+          <div class="wwf-card">
+            <div class="wwf-logo">
+              <img src="images/wwf.png" alt="The WWF panda logo, sitting above the letters WWF.">
+            </div>
+            <div class="wwf-text">
+              <h4>The Panda symbol</h4>
+              <p>The WWF panda symbol is a (1) <input class="blank" type="text" data-idx="0" autocomplete="off"> trademark and is subject to (2) <input class="blank" type="text" data-idx="1" autocomplete="off">.</p>
+              <p>It must not be used or reproduced without (3) <input class="blank" type="text" data-idx="2" autocomplete="off">.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-controls">
+        <button class="btn" onclick="checkExercise('ex19')">Check answers</button>
+        <button class="btn secondary" onclick="revealExercise('ex19')">Reveal answers</button>
+        <button class="btn secondary" onclick="resetExercise('ex19')">Reset</button>
+        <span class="score" id="ex19-score"></span>
+      </div>
+    </div>
+
+    <!-- Exercise 7.2 -->
+    <div class="exercise" id="ex20">
+      <h3><span class="exercise-num">7.2</span> Make sentences</h3>
+      <p class="instructions">Make sentences using one part from each column. Look at A and B opposite to help you.</p>
+
+      <ol class="sel-list" id="ex20-rows"></ol>
+
+      <div class="exercise-controls">
+        <button class="btn" onclick="checkSel('ex20')">Check answers</button>
+        <button class="btn secondary" onclick="revealSel('ex20')">Reveal answers</button>
+        <button class="btn secondary" onclick="resetSel('ex20')">Reset</button>
+        <span class="score" id="ex20-score"></span>
+      </div>
+    </div>
+
+    <!-- Exercise 7.3 -->
+    <div class="exercise" id="ex21">
+      <h3><span class="exercise-num">7.3</span> Fight for your rights</h3>
+      <p class="instructions">Complete the newspaper report and then match the problems (a&ndash;c) with the offered solutions (i&ndash;iii). Look at C opposite to help you.</p>
+
+      <div class="news-panel">
+        <div class="news-head">
+          <h4>Fight for your rights when a deal goes wrong</h4>
+          <p class="byline">By Ruki Sayid</p>
+        </div>
+        <div class="news-cols">
+          <div class="news-report">
+            <p class="news-lead">Stores do their best to part us from our cash, but they are not always as friendly if a (1) <input class="blank" type="text" data-idx="0" autocomplete="off"> is defective. We have teamed up with consumer watchdog <em>Which?</em> to offer some help.</p>
+
+            <div class="news-item">
+              <span class="tag">a</span>
+              <p>The iron I bought was faulty and I was given a replacement, but that also stopped working after a week. The shop has refused to exchange it, saying the second iron was a gift. Is this correct?</p>
+            </div>
+            <div class="news-item">
+              <span class="tag">b</span>
+              <p>My parents bought us a washing machine as a present but it exploded when we were out. The smoke and fire damage is extensive. Who is responsible for this?</p>
+            </div>
+            <div class="news-item">
+              <span class="tag">c</span>
+              <p>I have written many letters to a local supermarket after having found bits of glass in their fresh fruit. I still don&rsquo;t have a satisfactory response.</p>
+            </div>
+          </div>
+
+          <div class="news-answers">
+            <h5>Which? answers:</h5>
+            <div class="news-item">
+              <span class="tag">i</span>
+              <p>As you did not buy the machine yourself, you have no contract with the shop. But you can claim against the manufacturer under the Consumer Protection Act 1987 for (2) <input class="blank" type="text" data-idx="1" autocomplete="off"> to your house and any (3) <input class="blank" type="text" data-idx="2" autocomplete="off"> injury. Your parents, however, can claim for the machine from the retailer.</p>
+            </div>
+            <div class="news-item">
+              <span class="tag">ii</span>
+              <p>Try contacting the trading (4) <input class="blank" type="text" data-idx="3" autocomplete="off"> officer. He / she is responsible for (5) <input class="blank" type="text" data-idx="4" autocomplete="off"> of the Consumer Protection Act.</p>
+            </div>
+            <div class="news-item">
+              <span class="tag">iii</span>
+              <p>No, you are legally (6) <input class="blank" type="text" data-idx="5" autocomplete="off"> to goods of a (7) <input class="blank" type="text" data-idx="6" autocomplete="off"> quality.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-controls">
+        <button class="btn" onclick="checkExercise('ex21')">Check answers</button>
+        <button class="btn secondary" onclick="revealExercise('ex21')">Reveal answers</button>
+        <button class="btn secondary" onclick="resetExercise('ex21')">Reset</button>
+        <span class="score" id="ex21-score"></span>
+      </div>
+
+      <h4 class="subhead">Now match each problem with the solution offered by Which?</h4>
+      <div class="match-grid">
+        <div class="match-col">
+          <h4>Problem</h4>
+          <div id="ex21b-match-left"></div>
+        </div>
+        <div class="match-col">
+          <h4>Solution</h4>
+          <div id="ex21b-match-right"></div>
+        </div>
+      </div>
+      <div class="exercise-controls">
+        <button class="btn secondary" onclick="resetMatch('ex21b')">Reset</button>
+        <span class="score" id="ex21b-score"></span>
+      </div>
+    </div>
+
+    <div class="over-to-you">
+      <div class="over-to-you-head"><h3>Over to you</h3></div>
+      <p>Think about intellectual property owned by your business, school or family. What is it, and how is it protected?</p>
+      <textarea id="notes7" placeholder="Type your notes here&hellip;"></textarea>
+      <div class="save-note">Saved automatically in this browser only &mdash; not shared with anyone.</div>
+    </div>
+
+    <div class="unit-bottom-bar">
+      <a href="#top" class="contents-chip"><span class="chip-icon">&larr;</span> Contents</a>
+    </div>
+  </div>
+  </section>
+
   <div class="wrap">
     <footer>
-      Units 1&ndash;5 &mdash; The marketing mix, SWOT analysis, marketing strategy and the marketing plan, and marketing ethics. Reading text, vocabulary lists and exercises digitised from the source pages for interactive study. Exercises support checking, revealing and resetting answers; the &ldquo;Over to you&rdquo; notes are saved in this browser only.
+      Units 1&ndash;7 &mdash; The marketing mix, SWOT analysis, marketing strategy and the marketing plan, marketing ethics, the market environment, and legal aspects of marketing. Reading text, vocabulary lists and exercises digitised from the source pages for interactive study. Exercises support checking, revealing and resetting answers; the &ldquo;Over to you&rdquo; notes are saved in this browser only.
     </footer>
   </div>
 
@@ -2028,6 +2607,36 @@
         { key:'methods',  label:'the techniques you can use to communicate with your consumers', tag:'e' },
         { key:'mix',      label:'the combination of different elements used to market a product or service', tag:'f' }
       ]
+    },
+    ex17b: {
+      left: [
+        { id:1, text:'Convince shareholders that the best way to satisfy their needs in the long term is to invest in research and development.', answer:'shareholders' },
+        { id:2, text:'Carry out market research to better understand needs and desires.', answer:'consumers' },
+        { id:3, text:'Prepare a press release for a consumer magazine about the launch of a new product.', answer:'media' },
+        { id:4, text:'Build and maintain good relations by always paying on time.', answer:'suppliers' },
+        { id:5, text:'Do a SWOT analysis to assess how to differentiate your brand from your competitors&rsquo;.', answer:'competitors' },
+        { id:6, text:'Implement a training and development plan to motivate and keep good members.', answer:'employees' }
+      ],
+      right: [
+        { key:'competitors', label:'competitors', tag:'a' },
+        { key:'consumers',   label:'consumers',   tag:'b' },
+        { key:'employees',   label:'employees',   tag:'c' },
+        { key:'media',       label:'media',       tag:'d' },
+        { key:'shareholders',label:'shareholders',tag:'e' },
+        { key:'suppliers',   label:'suppliers',   tag:'f' }
+      ]
+    },
+    ex21b: {
+      left: [
+        { id:'a', text:'The iron I bought was faulty and I was given a replacement, but that also stopped working after a week.', answer:'iii' },
+        { id:'b', text:'My parents bought us a washing machine as a present but it exploded when we were out.', answer:'i' },
+        { id:'c', text:'I have written many letters to a local supermarket after finding bits of glass in their fresh fruit.', answer:'ii' }
+      ],
+      right: [
+        { key:'i',   label:'Claim against the manufacturer under the Consumer Protection Act 1987.', tag:'i' },
+        { key:'ii',  label:'Contact the trading standards officer.', tag:'ii' },
+        { key:'iii', label:'You are legally entitled to goods of a satisfactory quality.', tag:'iii' }
+      ]
     }
   };
 
@@ -2096,7 +2705,7 @@
         { answers:['weaken'] },
         { answers:['gap'] },
         { answers:['threatened'] },
-        { answers:['weakened'] }
+        { answers:['price war'] }
       ]
     },
     ex11: {
@@ -2149,6 +2758,45 @@
         { answers:["'social"] },
         { answers:["sustaina'bility"] },
         { answers:["su'stainable"] }
+      ]
+    },
+    ex17: {
+      qs: [
+        { answers:['satisfy'] },      /* given in the book as the worked example */
+        { answers:['understand'] },
+        { answers:['consumer'] },
+        { answers:['relations'] },
+        { answers:['differentiate'] },
+        { answers:['development'] }
+      ]
+    },
+    ex18: {
+      qs: [
+        { answers:['agreements'] },
+        { answers:['rates'] },
+        { answers:['birth'] },
+        { answers:['gender'] },
+        { answers:['religion'] },
+        { answers:['distribution'] },
+        { answers:['communication'] }
+      ]
+    },
+    ex19: {
+      qs: [
+        { answers:['registered'] },
+        { answers:['copyright'] },
+        { answers:['permission'] }
+      ]
+    },
+    ex21: {
+      qs: [
+        { answers:['product'] },
+        { answers:['damage'] },
+        { answers:['personal'] },
+        { answers:['standards'] },
+        { answers:['enforcement'] },
+        { answers:['entitled'] },
+        { answers:['satisfactory'] }
       ]
     }
   };
@@ -2430,6 +3078,8 @@
   }
   renderMatch('ex1b');
   renderMatch('ex11b');
+  renderMatch('ex17b');
+  renderMatch('ex21b');
 
   /* ---------------- Classification (1.3) ---------------- */
   const classifyState = { ex3:{ placed:{} }, ex4:{ placed:{} } };
@@ -2757,8 +3407,235 @@
     scoreEl.classList.remove('done');
   }
 
+  /* ------------------------------------------------------------------
+     Exercise 6.1 — is the characteristic a micro or a macro factor?
+     One choice per row; the row is the unit of scoring.
+     ------------------------------------------------------------------ */
+  const MCQ = {
+    ex16: {
+      options: ['Micro','Macro'],
+      items: [
+        { text:'High unemployment in a region reduces spending on leisure activities.', answer:'Macro' },
+        { text:'The internet has opened up new distribution and marketing channels.', answer:'Macro' },
+        { text:'Good relations between a supplier and a company mean that goods are always delivered on time.', answer:'Micro' },
+        { text:'Legislation in European countries is restricting the right to smoke in public places.', answer:'Macro' },
+        { text:'Positive reports in the national press about a brand.', answer:'Micro' },
+        { text:'The staff for the telephone hotline of an internet bank are trained to be polite and friendly.', answer:'Micro' },
+        { text:'During the FIFA World Cup, more snack food is consumed in front of the TV set.', answer:'Macro' }
+      ]
+    }
+  };
+  const mcqState = { ex16:{} };
+
+  function renderMcq(exId){
+    const cfg = MCQ[exId];
+    const st = mcqState[exId];
+    const body = document.getElementById(exId+'-body');
+    body.innerHTML = '';
+    cfg.items.forEach((item, ii)=>{
+      const tr = document.createElement('tr');
+      const no = document.createElement('td');
+      no.className = 'rowno';
+      no.textContent = ii+1;
+      const stmt = document.createElement('td');
+      stmt.className = 'stmt-cell';
+      stmt.textContent = item.text;
+      tr.appendChild(no);
+      tr.appendChild(stmt);
+      cfg.options.forEach(opt=>{
+        const td = document.createElement('td');
+        td.className = 'opt-cell';
+        const pill = document.createElement('span');
+        pill.className = 'choice-pill';
+        pill.dataset.opt = opt;
+        pill.textContent = opt;
+        pill.onclick = ()=>{
+          st[ii] = opt;
+          tr.querySelectorAll('.choice-pill').forEach(p=>p.classList.remove('selected','correct','incorrect'));
+          pill.classList.add('selected');
+        };
+        td.appendChild(pill);
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+  }
+  function mcqRow(exId, ii){
+    return document.querySelectorAll('#'+exId+'-body tr:nth-child('+(ii+1)+') .choice-pill');
+  }
+  function checkMcq(exId){
+    const cfg = MCQ[exId];
+    const st = mcqState[exId];
+    let correct = 0;
+    cfg.items.forEach((item, ii)=>{
+      const pills = mcqRow(exId, ii);
+      pills.forEach(p=>p.classList.remove('correct','incorrect'));
+      const chosen = st[ii];
+      if(chosen === item.answer){
+        correct++;
+        pills.forEach(p=>{ if(p.dataset.opt===item.answer) p.classList.add('correct'); });
+      } else if(chosen){
+        pills.forEach(p=>{ if(p.dataset.opt===chosen) p.classList.add('incorrect'); });
+      }
+    });
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = correct+' / '+cfg.items.length+' correct';
+    scoreEl.classList.toggle('done', correct===cfg.items.length);
+  }
+  function revealMcq(exId){
+    const cfg = MCQ[exId];
+    const st = mcqState[exId];
+    cfg.items.forEach((item, ii)=>{
+      st[ii] = item.answer;
+      mcqRow(exId, ii).forEach(p=>{
+        p.classList.remove('selected','incorrect');
+        if(p.dataset.opt===item.answer) p.classList.add('correct');
+      });
+    });
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = 'Answers revealed';
+    scoreEl.classList.add('done');
+  }
+  function resetMcq(exId){
+    mcqState[exId] = {};
+    renderMcq(exId);
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = '';
+    scoreEl.classList.remove('done');
+  }
+  renderMcq('ex16');
+
+  /* ------------------------------------------------------------------
+     Exercise 7.2 — build a sentence from one part of each column.
+     `columns` holds the parts of each column; `answers` holds the
+     correct index for every column, row by row.
+     ------------------------------------------------------------------ */
+  const SEL = {
+    ex20: {
+      columns: [
+        ['Patent','A granted','Wilful trademark','Visitors to the website','Material that is subject to'],
+        ['must read and agree to the terms','protection gives a company the exclusive','copyright cannot be used without','patent must be','infringement may lead'],
+        ['renewed regularly.','to a lawsuit.','right to market a product.','permission.','and conditions.']
+      ],
+      answers: [
+        [0,1,2],
+        [1,3,0],
+        [2,4,1],
+        [3,0,4],
+        [4,2,3]
+      ]
+    }
+  };
+
+  function renderSel(exId){
+    const cfg = SEL[exId];
+    const host = document.getElementById(exId+'-rows');
+    host.innerHTML = '';
+    cfg.answers.forEach((row, ri)=>{
+      const li = document.createElement('li');
+      li.className = 'sel-row';
+      li.dataset.idx = ri;
+
+      const parts = document.createElement('div');
+      parts.className = 'sel-parts';
+      const qnum = document.createElement('span');
+      qnum.className = 'qnum';
+      qnum.textContent = ri+1;
+      parts.appendChild(qnum);
+
+      cfg.columns.forEach((col)=>{
+        const sel = document.createElement('select');
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = '— choose —';
+        sel.appendChild(placeholder);
+        col.forEach((text, oi)=>{
+          const opt = document.createElement('option');
+          opt.value = oi;
+          opt.textContent = text;
+          sel.appendChild(opt);
+        });
+        sel.onchange = ()=>updateSelPreview(exId, ri);
+        parts.appendChild(sel);
+      });
+
+      const preview = document.createElement('div');
+      preview.className = 'sel-preview';
+
+      li.appendChild(parts);
+      li.appendChild(preview);
+      host.appendChild(li);
+      updateSelPreview(exId, ri);
+    });
+  }
+  function selRow(exId, ri){
+    return document.querySelector('#'+exId+'-rows .sel-row[data-idx="'+ri+'"]');
+  }
+  function updateSelPreview(exId, ri){
+    const cfg = SEL[exId];
+    const row = selRow(exId, ri);
+    if(!row) return;
+    const preview = row.querySelector('.sel-preview');
+    const parts = [];
+    row.querySelectorAll('select').forEach((sel, ci)=>{
+      if(sel.value === '') return;
+      parts.push(cfg.columns[ci][+sel.value]);
+    });
+    preview.textContent = '';
+    if(parts.length){
+      preview.appendChild(document.createTextNode(parts.join(' ')));
+    } else {
+      const hint = document.createElement('span');
+      hint.className = 'hint';
+      hint.textContent = 'Choose one part from each column to build the sentence.';
+      preview.appendChild(hint);
+    }
+  }
+  function checkSel(exId){
+    const cfg = SEL[exId];
+    let correct = 0;
+    cfg.answers.forEach((row, ri)=>{
+      const tr = selRow(exId, ri);
+      if(!tr) return;
+      let rowOk = true;
+      tr.querySelectorAll('select').forEach((sel, ci)=>{
+        sel.classList.remove('correct','incorrect');
+        const ok = sel.value !== '' && +sel.value === row[ci];
+        if(!ok) rowOk = false;
+        if(sel.value !== '') sel.classList.add(ok ? 'correct' : 'incorrect');
+      });
+      if(rowOk) correct++;
+    });
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = correct+' / '+cfg.answers.length+' correct';
+    scoreEl.classList.toggle('done', correct===cfg.answers.length);
+  }
+  function revealSel(exId){
+    const cfg = SEL[exId];
+    cfg.answers.forEach((row, ri)=>{
+      const tr = selRow(exId, ri);
+      if(!tr) return;
+      tr.querySelectorAll('select').forEach((sel, ci)=>{
+        sel.value = row[ci];
+        sel.classList.remove('incorrect');
+        sel.classList.add('correct');
+      });
+      updateSelPreview(exId, ri);
+    });
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = 'Answers revealed';
+    scoreEl.classList.add('done');
+  }
+  function resetSel(exId){
+    renderSel(exId);
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = '';
+    scoreEl.classList.remove('done');
+  }
+  renderSel('ex20');
+
   /* ---------------- Notes autosave (per unit) ---------------- */
-  [['notes1','marketing-unit1-notes'], ['notes2','marketing-unit2-notes'], ['notes3','marketing-unit3-notes'], ['notes4','marketing-unit4-notes'], ['notes5','marketing-unit5-notes']].forEach(([id,key])=>{
+  [['notes1','marketing-unit1-notes'], ['notes2','marketing-unit2-notes'], ['notes3','marketing-unit3-notes'], ['notes4','marketing-unit4-notes'], ['notes5','marketing-unit5-notes'], ['notes6','marketing-unit6-notes'], ['notes7','marketing-unit7-notes']].forEach(([id,key])=>{
     try{
       const el = document.getElementById(id);
       const saved = localStorage.getItem(key);

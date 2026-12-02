@@ -142,8 +142,7 @@
     display:flex; align-items:center; justify-content:center;
     border-radius:6px;
   }
-  .contents-text strong{ display:block; font-family:"Poppins",sans-serif; color:var(--ink); margin-bottom:3px; font-size:1rem; }
-  .contents-text span{ font-size:.88rem; color:var(--ink-soft); line-height:1.4; }
+  .contents-text strong{ display:block; font-family:"Poppins",sans-serif; color:var(--ink); font-size:1rem; }
 
   /* Contents return chip at end of each Unit */
   .unit-bottom-bar{
@@ -1100,6 +1099,17 @@
   .chart .series-fill{ fill:var(--chart); opacity:.10; }
   .chart .point{ fill:var(--paper); stroke:var(--chart); stroke-width:2.5; }
 
+  /* Audio clip in a note box (Unit 8) */
+  .notice-audio{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:12px;
+  }
+  .notice-audio audio{ height:32px; flex:0 0 auto; }
+  .notice-audio .audio-label{ font-size:.85rem; color:var(--ink-faint); }
+
   /* Choose-the-odd-one-out groups (8.3) */
   .pick-list{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:16px; }
   .pick-group{
@@ -1132,53 +1142,9 @@
     user-select:none;
   }
   .pick-option .opt-body:hover{ border-color:var(--navy-mid); }
-  .pick-option .opt-body.selected{ border-color:var(--navy-mid); background:var(--navy-soft2); }
-  .pick-option .opt-body.correct{ border-color:var(--good); background:var(--good-bg); color:var(--good); }
+  .pick-option .opt-body.selected{ border-color:var(--navy-mid); background:var(--navy-soft2); text-decoration:line-through; text-decoration-thickness:2px; }
+  .pick-option .opt-body.correct{ border-color:var(--good); background:var(--good-bg); color:var(--good); text-decoration:line-through; text-decoration-thickness:2px; }
   .pick-option .opt-body.incorrect{ border-color:var(--bad); background:var(--bad-bg); color:var(--bad); }
-
-  /* Correct-the-mistake sentences (9.1) */
-  .fix-list{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:14px; }
-  .fix-item{
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:8px;
-    padding:14px 16px;
-  }
-  .fix-sentence{ font-size:.98rem; line-height:1.8; margin:0 0 10px; }
-  .fix-sentence .qnum{
-    font-family:"IBM Plex Mono",monospace;
-    color:var(--ink-faint);
-    font-size:.85rem;
-    margin-right:10px;
-  }
-  .fix-mark{ background:linear-gradient(transparent 58%, #F3DF86 58%); padding:0 2px; font-weight:600; }
-  .fix-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .fix-row label{ font-size:.9rem; color:var(--ink-faint); }
-  .fix-row select{
-    font-family:"Inter",sans-serif;
-    font-size:.95rem;
-    padding:6px 9px;
-    border:1.5px solid var(--line-strong);
-    border-radius:5px;
-    background:var(--paper);
-    color:var(--ink);
-    flex:1 1 240px;
-    min-width:0;
-  }
-  .fix-row select:focus{ outline:2px solid var(--navy-mid); outline-offset:1px; }
-  .fix-row select.correct{ border-color:var(--good); background:var(--good-bg); }
-  .fix-row select.incorrect{ border-color:var(--bad); background:var(--bad-bg); }
-  .fix-answer{
-    margin-top:9px;
-    min-height:1.6em;
-    font-size:.93rem;
-    line-height:1.7;
-    color:var(--ink-soft);
-    padding-left:12px;
-    border-left:3px solid var(--good);
-  }
-  .fix-answer:empty{ border-left:0; padding-left:0; }
-  .fix-answer .hint{ color:var(--ink-faint); font-style:italic; }
 
   /* Survey results table (9A) */
   .survey-table td{ vertical-align:top; }
@@ -1247,39 +1213,39 @@
     <div class="contents-grid">
       <a class="contents-card" href="#unit1">
         <span class="contents-num">1</span>
-        <span class="contents-text"><strong>The marketing mix 1</strong><span>Product, price, place, promotion, people</span></span>
+        <span class="contents-text"><strong>The marketing mix 1</strong></span>
       </a>
       <a class="contents-card" href="#unit2">
         <span class="contents-num">2</span>
-        <span class="contents-text"><strong>The marketing mix 2</strong><span>The four Cs, As and Os; AIDA</span></span>
+        <span class="contents-text"><strong>The marketing mix 2</strong></span>
       </a>
       <a class="contents-card" href="#unit3">
         <span class="contents-num">3</span>
-        <span class="contents-text"><strong>SWOT analysis</strong><span>Strengths, weaknesses, opportunities, threats</span></span>
+        <span class="contents-text"><strong>SWOT analysis</strong></span>
       </a>
       <a class="contents-card" href="#unit4">
         <span class="contents-num">4</span>
-        <span class="contents-text"><strong>Marketing strategy and the marketing plan</strong><span>AOSTC: analysis, objectives, strategies, tactics, control</span></span>
+        <span class="contents-text"><strong>Marketing strategy and the marketing plan</strong></span>
       </a>
       <a class="contents-card" href="#unit5">
         <span class="contents-num">5</span>
-        <span class="contents-text"><strong>Marketing ethics</strong><span>Social marketing, CSR, green marketing</span></span>
+        <span class="contents-text"><strong>Marketing ethics</strong></span>
       </a>
       <a class="contents-card" href="#unit6">
         <span class="contents-num">6</span>
-        <span class="contents-text"><strong>The market environment</strong><span>Micro and macro factors; STEP analysis</span></span>
+        <span class="contents-text"><strong>The market environment</strong></span>
       </a>
       <a class="contents-card" href="#unit7">
         <span class="contents-num">7</span>
-        <span class="contents-text"><strong>Legal aspects of marketing</strong><span>Intellectual property, copyright, the Consumer Protection Act</span></span>
+        <span class="contents-text"><strong>Legal aspects of marketing</strong></span>
       </a>
       <a class="contents-card" href="#unit8">
         <span class="contents-num">8</span>
-        <span class="contents-text"><strong>Research 1</strong><span>Types of research; research methodology</span></span>
+        <span class="contents-text"><strong>Research 1</strong></span>
       </a>
       <a class="contents-card" href="#unit9">
         <span class="contents-num">9</span>
-        <span class="contents-text"><strong>Research 2</strong><span>Describing survey results; trends and changes</span></span>
+        <span class="contents-text"><strong>Research 2</strong></span>
       </a>
     </div>
   </div>
@@ -2733,7 +2699,7 @@
     <div class="sec-head"><div class="badge">A</div><h2>Types of research</h2></div>
     <p class="lede"><strong>Marketing research</strong> is the process of gathering information about a market, analysing it and interpreting it. Although the term market research is often used to mean the same thing, technically it only refers to research into a specific market. <strong>Consumer research</strong> &ndash; used to discover <strong>behaviour patterns</strong> (how people act) and <strong>customer needs</strong> (see Unit 20) &ndash; is an essential element of marketing research. <strong>Motivation research</strong> investigates the psychological reasons why individuals buy specific types of merchandise, or why they respond to specific advertising appeals.</p>
     <p class="lede">There are two main methods of consumer research:</p>
-    <ul class="term-list">
+    <ul class="bullet-text">
       <li><strong>desk (desktop) research</strong> or <strong>secondary research</strong>: an analysis of the information you can find easily without leaving your desk. Examples include the internet, books, newspapers, magazines, and government statistics.</li>
       <li><strong>field research</strong> or <strong>primary research</strong>: involves talking to people and finding out what they think about a market, a product, a business sector, etc. It is usually <strong>carried out</strong> by market research institutes.</li>
     </ul>
@@ -2741,6 +2707,12 @@
 
     <div class="notes-box">
       <div><b>Note:</b> The singular noun is (an) <b>analysis</b>, and the plural is <b>analyses</b>. <b>Data</b> is used as both an uncountable noun and as a plural noun. <i>The data is interesting. The data show interesting trends.</i> The activity of analysing data can also be referred to as <b>mining data</b>.</div>
+      <div class="notice-audio">
+        <audio controls preload="none" src="images/analysis.wav">
+          Your browser does not support the audio element. <a href="images/analysis.wav">Download the audio</a>.
+        </audio>
+        <span class="audio-label">Listen: <i>analysis</i> / <i>analyses</i></span>
+      </div>
     </div>
 
     <div class="sec-head"><div class="badge">B</div><h2>Research methodology</h2></div>
@@ -3005,7 +2977,7 @@
     <!-- Exercise 9.1 -->
     <div class="exercise" id="ex25">
       <h3><span class="exercise-num">9.1</span> Correct the mistakes</h3>
-      <p class="instructions">Read the extract from a survey of blog readers by Blogads, and correct any mistakes in the sentences below. Look at A opposite and Appendix III on page 110 to help you.</p>
+      <p class="instructions">Read the extract from a survey of blog readers by Blogads, and correct any mistakes in the sentences below. If a sentence is correct, write <b>correct</b>. Look at A opposite and Appendix III on page 110 to help you.</p>
 
       <div class="site-window">
         <div class="site-chrome">
@@ -3022,12 +2994,43 @@
         </div>
       </div>
 
-      <ol class="fix-list" id="ex25-list"></ol>
+      <ol class="replace-list" id="ex25-list">
+        <li>
+          <span class="qnum">1</span>
+          <span class="replace-sentence">Three quarters of the respondents earn more than $45,000 a year.</span>
+          <span class="replace-arrow">&rarr;</span>
+          <input class="blank" type="text" data-idx="0" autocomplete="off">
+        </li>
+        <li>
+          <span class="qnum">2</span>
+          <span class="replace-sentence"><u>Almost half</u> of their news consumption is online.</span>
+          <span class="replace-arrow">&rarr;</span>
+          <input class="blank" type="text" data-idx="1" autocomplete="off">
+        </li>
+        <li>
+          <span class="qnum">3</span>
+          <span class="replace-sentence"><u>A mere 79%</u> of respondents are male.</span>
+          <span class="replace-arrow">&rarr;</span>
+          <input class="blank" type="text" data-idx="2" autocomplete="off">
+        </li>
+        <li>
+          <span class="qnum">4</span>
+          <span class="replace-sentence">One out of two respondents has spent more than $50 online on books.</span>
+          <span class="replace-arrow">&rarr;</span>
+          <input class="blank" type="text" data-idx="3" autocomplete="off">
+        </li>
+        <li>
+          <span class="qnum">5</span>
+          <span class="replace-sentence">The survey suggests that <u>all bloggers</u> are over 30.</span>
+          <span class="replace-arrow">&rarr;</span>
+          <input class="blank" type="text" data-idx="4" autocomplete="off">
+        </li>
+      </ol>
 
       <div class="exercise-controls">
-        <button class="btn" onclick="checkFix('ex25')">Check answers</button>
-        <button class="btn secondary" onclick="revealFix('ex25')">Reveal answers</button>
-        <button class="btn secondary" onclick="resetFix('ex25')">Reset</button>
+        <button class="btn" onclick="checkExercise('ex25')">Check answers</button>
+        <button class="btn secondary" onclick="revealExercise('ex25')">Reveal answers</button>
+        <button class="btn secondary" onclick="resetExercise('ex25')">Reset</button>
         <span class="score" id="ex25-score"></span>
       </div>
     </div>
@@ -3447,6 +3450,15 @@
         { answers:['mystery shopper'] },
         { answers:['package'] },
         { answers:['taste'] }
+      ]
+    },
+    ex25: {
+      qs: [
+        { answers:['correct'] },
+        { answers:['over half','more than half'] },
+        { answers:['79%','79 percent','79 per cent'] },
+        { answers:['correct'] },
+        { answers:['nearly two thirds of bloggers','nearly two thirds of the bloggers'] }
       ]
     },
     ex26: {
@@ -4395,144 +4407,6 @@
     scoreEl.classList.remove('done');
   }
   renderPick('ex24');
-
-  /* ------------------------------------------------------------------
-     Exercise 9.1 — correct the mistakes. The phrase that is wrong is
-     highlighted; the learner picks the replacement.
-     ------------------------------------------------------------------ */
-  const FIX = {
-    ex25: {
-      items: [
-        {
-          before:'Three quarters',
-          after:' of the respondents earn more than $45,000 a year.',
-          options:['no mistake – the sentence is correct','Three fifths','Nearly half'],
-          answer:0,
-          corrected:'The sentence is correct: <em>Three quarters of the respondents earn more than $45,000 a year.</em>'
-        },
-        {
-          before:'Almost half',
-          after:' of their news consumption is online.',
-          options:['Almost half','Over half','Nearly half'],
-          answer:1,
-          corrected:'<em>Over half of their news consumption is online.</em>'
-        },
-        {
-          before:'A mere 79%',
-          after:' of respondents are male.',
-          options:['A mere 79%','79%','A mere 21%'],
-          answer:1,
-          corrected:'<em>79% of respondents are male.</em>'
-        },
-        {
-          before:'One out of two',
-          after:' respondents has spent more than $50 online on books.',
-          options:['no mistake – the sentence is correct','One in two','Two out of three'],
-          answer:0,
-          corrected:'The sentence is correct: <em>One out of two respondents has spent more than $50 online on books.</em>'
-        },
-        {
-          before:'The survey suggests that all bloggers',
-          after:' are over 30.',
-          options:['all bloggers','nearly two thirds of bloggers','no bloggers'],
-          answer:1,
-          corrected:'<em>The survey suggests that nearly two thirds of bloggers are over 30.</em>'
-        }
-      ]
-    }
-  };
-
-  function renderFix(exId){
-    const cfg = FIX[exId];
-    const list = document.getElementById(exId+'-list');
-    list.innerHTML = '';
-    cfg.items.forEach((item, ii)=>{
-      const li = document.createElement('li');
-      li.className = 'fix-item';
-      li.dataset.idx = ii;
-
-      const sentence = document.createElement('p');
-      sentence.className = 'fix-sentence';
-      const qnum = document.createElement('span');
-      qnum.className = 'qnum';
-      qnum.textContent = ii+1;
-      const mark = document.createElement('span');
-      mark.className = 'fix-mark';
-      mark.textContent = item.before;
-      sentence.appendChild(qnum);
-      sentence.appendChild(mark);
-      sentence.appendChild(document.createTextNode(item.after));
-      li.appendChild(sentence);
-
-      const row = document.createElement('div');
-      row.className = 'fix-row';
-      const label = document.createElement('label');
-      label.setAttribute('for', exId+'-sel-'+ii);
-      label.textContent = 'Correction';
-      const sel = document.createElement('select');
-      sel.id = exId+'-sel-'+ii;
-      sel.dataset.idx = ii;
-      const placeholder = document.createElement('option');
-      placeholder.value = '';
-      placeholder.textContent = '— choose —';
-      sel.appendChild(placeholder);
-      item.options.forEach((text, oi)=>{
-        const opt = document.createElement('option');
-        opt.value = oi;
-        opt.textContent = text;
-        sel.appendChild(opt);
-      });
-      row.appendChild(label);
-      row.appendChild(sel);
-      li.appendChild(row);
-
-      const answer = document.createElement('div');
-      answer.className = 'fix-answer';
-      answer.id = exId+'-ans-'+ii;
-      li.appendChild(answer);
-
-      list.appendChild(li);
-    });
-  }
-  function checkFix(exId){
-    const cfg = FIX[exId];
-    let correct = 0;
-    cfg.items.forEach((item, ii)=>{
-      const sel = document.querySelector('#'+exId+'-sel-'+ii);
-      sel.classList.remove('correct','incorrect');
-      if(sel.value === '') return;
-      if(+sel.value === item.answer){
-        correct++;
-        sel.classList.add('correct');
-      } else {
-        sel.classList.add('incorrect');
-      }
-    });
-    const scoreEl = document.getElementById(exId+'-score');
-    scoreEl.textContent = correct+' / '+cfg.items.length+' correct';
-    scoreEl.classList.toggle('done', correct===cfg.items.length);
-  }
-  function revealFix(exId){
-    const cfg = FIX[exId];
-    cfg.items.forEach((item, ii)=>{
-      const sel = document.querySelector('#'+exId+'-sel-'+ii);
-      sel.value = item.answer;
-      sel.classList.remove('incorrect');
-      sel.classList.add('correct');
-      const answer = document.getElementById(exId+'-ans-'+ii);
-      answer.innerHTML = item.corrected;
-    });
-    const scoreEl = document.getElementById(exId+'-score');
-    scoreEl.textContent = 'Answers revealed';
-    scoreEl.classList.add('done');
-  }
-  function resetFix(exId){
-    renderFix(exId);
-    const scoreEl = document.getElementById(exId+'-score');
-    scoreEl.textContent = '';
-    scoreEl.classList.remove('done');
-  }
-  renderFix('ex25');
 
   /* ---------------- Notes autosave (per unit) ---------------- */
   [['notes1','marketing-unit1-notes'], ['notes2','marketing-unit2-notes'], ['notes3','marketing-unit3-notes'], ['notes4','marketing-unit4-notes'], ['notes5','marketing-unit5-notes'], ['notes6','marketing-unit6-notes'], ['notes7','marketing-unit7-notes'], ['notes8','marketing-unit8-notes'], ['notes9','marketing-unit9-notes']].forEach(([id,key])=>{

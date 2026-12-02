@@ -1099,17 +1099,6 @@
   .chart .series-fill{ fill:var(--chart); opacity:.10; }
   .chart .point{ fill:var(--paper); stroke:var(--chart); stroke-width:2.5; }
 
-  /* Audio clip in a note box (Unit 8) */
-  .notice-audio{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-top:12px;
-  }
-  .notice-audio audio{ height:32px; flex:0 0 auto; }
-  .notice-audio .audio-label{ font-size:.85rem; color:var(--ink-faint); }
-
   /* Choose-the-odd-one-out groups (8.3) */
   .pick-list{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:16px; }
   .pick-group{
@@ -2707,11 +2696,10 @@
 
     <div class="notes-box">
       <div><b>Note:</b> The singular noun is (an) <b>analysis</b>, and the plural is <b>analyses</b>. <b>Data</b> is used as both an uncountable noun and as a plural noun. <i>The data is interesting. The data show interesting trends.</i> The activity of analysing data can also be referred to as <b>mining data</b>.</div>
-      <div class="notice-audio">
+      <div>
         <audio controls preload="none" src="images/analysis.wav">
           Your browser does not support the audio element. <a href="images/analysis.wav">Download the audio</a>.
         </audio>
-        <span class="audio-label">Listen: <i>analysis</i> / <i>analyses</i></span>
       </div>
     </div>
 
@@ -2881,7 +2869,7 @@
           <tr>
             <td class="col-head">
               <ul>
-                <li>A more 5%</li>
+                <li>A mere 5%</li>
                 <li>Ten percent</li>
                 <li>Over half</li>
                 <li>Almost 60%</li>
@@ -2997,7 +2985,7 @@
       <ol class="replace-list" id="ex25-list">
         <li>
           <span class="qnum">1</span>
-          <span class="replace-sentence">Three quarters of the respondents earn more than $45,000 a year.</span>
+          <span class="replace-sentence"><u>Three quarters</u> of the respondents earn more than $45,000 a year.</span>
           <span class="replace-arrow">&rarr;</span>
           <input class="blank" type="text" data-idx="0" autocomplete="off">
         </li>
@@ -3015,7 +3003,7 @@
         </li>
         <li>
           <span class="qnum">4</span>
-          <span class="replace-sentence">One out of two respondents has spent more than $50 online on books.</span>
+          <span class="replace-sentence"><u>One out of two</u> respondents has spent more than $50 online on books.</span>
           <span class="replace-arrow">&rarr;</span>
           <input class="blank" type="text" data-idx="3" autocomplete="off">
         </li>

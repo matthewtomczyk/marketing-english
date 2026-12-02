@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="English for Marketing — Units 1–7: the marketing mix, SWOT analysis, marketing strategy and the marketing plan, marketing ethics, the market environment and legal aspects of marketing. An interactive vocabulary workbook for marketing professionals.">
-<title>English for Marketing — The market environment</title>
+<meta name="description" content="English for Marketing — Units 1–9: the marketing mix, SWOT analysis, marketing strategy and the marketing plan, marketing ethics, the market environment, legal aspects of marketing, and research. An interactive vocabulary workbook for marketing professionals.">
+<title>English for Marketing — Research</title>
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
@@ -35,6 +35,7 @@
     --lavender:#D7D2F0;
     --lavender-deep:#C3BBE8;
     --lavender-ink:#3B3470;
+    --chart:#C0392B;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark){
@@ -60,6 +61,7 @@
       --lavender:#3A3557;
       --lavender-deep:#312D4B;
       --lavender-ink:#DAD5F5;
+      --chart:#E5806A;
       color-scheme: dark;
     }
   }
@@ -85,6 +87,7 @@
     --lavender:#3A3557;
     --lavender-deep:#312D4B;
     --lavender-ink:#DAD5F5;
+    --chart:#E5806A;
     color-scheme: dark;
   }
   *{ box-sizing:border-box; }
@@ -1016,6 +1019,184 @@
   }
   .news-item .blank{ min-width:110px; }
 
+  /* Notebook page — the student's notes in Unit 8B */
+  .notebook{
+    position:relative;
+    background:#FBF6E4;
+    border:1px solid #DED3AC;
+    border-radius:4px 4px 8px 8px;
+    padding:44px 28px 26px;
+    margin:22px 0 12px;
+    box-shadow:0 3px 14px rgba(18,48,74,.12);
+  }
+  .notebook::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:26px;
+    border-radius:4px 4px 0 0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 14px, #9AA3B5 14px 16px, transparent 16px 30px);
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    background-position:0 0;
+    opacity:.9;
+    -webkit-mask-image:linear-gradient(#000 0 0);
+  }
+  .notebook::after{
+    content:"";
+    position:absolute;
+    top:8px; left:0; right:0;
+    height:18px;
+    background:
+      radial-gradient(circle at 15px 10px, #C7CDDA 0 5px, transparent 5.5px);
+    background-size:30px 18px;
+    opacity:.95;
+  }
+  .notebook p{
+    margin:0 0 9px;
+    font-family:"Patrick Hand",cursive;
+    font-size:1.16rem;
+    line-height:1.55;
+    color:#3B3520;
+  }
+  .notebook p:last-child{ margin-bottom:0; }
+  .notebook .hl{
+    background:linear-gradient(transparent 52%, #F3DF86 52%);
+    padding:0 2px;
+  }
+  .notebook .hl-key{
+    background:linear-gradient(transparent 52%, #F0C929 52%);
+    padding:0 2px;
+    font-weight:600;
+  }
+
+  /* Line charts drawn for Unit 9 */
+  .chart{
+    background:var(--paper);
+    border:1px solid var(--line-strong);
+    border-radius:10px;
+    padding:18px 20px 12px;
+    margin:22px 0 12px;
+  }
+  .chart-title{
+    font-family:"Poppins",sans-serif;
+    font-weight:600;
+    font-size:.95rem;
+    color:var(--navy-fill);
+    margin:0 0 6px;
+  }
+  .chart svg{ display:block; width:100%; height:auto; }
+  .chart .axis-line{ stroke:var(--ink-faint); stroke-width:1.2; }
+  .chart .grid-line{ stroke:var(--line); stroke-width:1; }
+  .chart .tick{ font-family:"Inter",sans-serif; font-size:11px; fill:var(--ink-faint); }
+  .chart .axis-title{
+    font-family:"Poppins",sans-serif;
+    font-size:12px;
+    font-weight:600;
+    fill:var(--ink-soft);
+  }
+  .chart .series{ fill:none; stroke:var(--chart); stroke-width:3; stroke-linejoin:round; stroke-linecap:round; }
+  .chart .series-fill{ fill:var(--chart); opacity:.10; }
+  .chart .point{ fill:var(--paper); stroke:var(--chart); stroke-width:2.5; }
+
+  /* Choose-the-odd-one-out groups (8.3) */
+  .pick-list{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:16px; }
+  .pick-group{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px 16px;
+  }
+  .pick-head{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.85rem;
+    color:var(--ink-faint);
+    margin-bottom:9px;
+  }
+  .pick-options{ display:flex; flex-direction:column; gap:8px; }
+  .pick-option{ display:flex; align-items:flex-start; gap:10px; font-size:.97rem; line-height:1.6; }
+  .pick-option .opt-letter{
+    flex:0 0 20px;
+    font-family:"IBM Plex Mono",monospace;
+    font-weight:600;
+    color:var(--navy-mid);
+  }
+  .pick-option .opt-body{
+    flex:1 1 auto;
+    padding:3px 9px;
+    border:1.5px solid var(--line-strong);
+    border-radius:6px;
+    background:var(--paper);
+    cursor:pointer;
+    user-select:none;
+  }
+  .pick-option .opt-body:hover{ border-color:var(--navy-mid); }
+  .pick-option .opt-body.selected{ border-color:var(--navy-mid); background:var(--navy-soft2); }
+  .pick-option .opt-body.correct{ border-color:var(--good); background:var(--good-bg); color:var(--good); }
+  .pick-option .opt-body.incorrect{ border-color:var(--bad); background:var(--bad-bg); color:var(--bad); }
+
+  /* Correct-the-mistake sentences (9.1) */
+  .fix-list{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .fix-item{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px 16px;
+  }
+  .fix-sentence{ font-size:.98rem; line-height:1.8; margin:0 0 10px; }
+  .fix-sentence .qnum{
+    font-family:"IBM Plex Mono",monospace;
+    color:var(--ink-faint);
+    font-size:.85rem;
+    margin-right:10px;
+  }
+  .fix-mark{ background:linear-gradient(transparent 58%, #F3DF86 58%); padding:0 2px; font-weight:600; }
+  .fix-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .fix-row label{ font-size:.9rem; color:var(--ink-faint); }
+  .fix-row select{
+    font-family:"Inter",sans-serif;
+    font-size:.95rem;
+    padding:6px 9px;
+    border:1.5px solid var(--line-strong);
+    border-radius:5px;
+    background:var(--paper);
+    color:var(--ink);
+    flex:1 1 240px;
+    min-width:0;
+  }
+  .fix-row select:focus{ outline:2px solid var(--navy-mid); outline-offset:1px; }
+  .fix-row select.correct{ border-color:var(--good); background:var(--good-bg); }
+  .fix-row select.incorrect{ border-color:var(--bad); background:var(--bad-bg); }
+  .fix-answer{
+    margin-top:9px;
+    min-height:1.6em;
+    font-size:.93rem;
+    line-height:1.7;
+    color:var(--ink-soft);
+    padding-left:12px;
+    border-left:3px solid var(--good);
+  }
+  .fix-answer:empty{ border-left:0; padding-left:0; }
+  .fix-answer .hint{ color:var(--ink-faint); font-style:italic; }
+
+  /* Survey results table (9A) */
+  .survey-table td{ vertical-align:top; }
+  .survey-table .col-head{ width:30%; }
+  .survey-table .col-mid{ width:24%; }
+  .survey-table ul{ list-style:none; margin:0; padding:0; }
+  .survey-table li{ font-size:.95rem; line-height:1.6; }
+  .survey-table .arrow{ color:var(--navy-mid); font-weight:600; }
+
+  /* Bar rows in the "Over to you" survey table */
+  .bar-table{ width:100%; border-collapse:collapse; font-size:.93rem; }
+  .bar-table th,.bar-table td{ padding:8px 10px; text-align:left; border-bottom:1px solid var(--line); }
+  .bar-table thead th{ font-family:"Poppins",sans-serif; font-size:.8rem; color:var(--ink-faint); font-weight:600; }
+  .bar-table td.num{ font-family:"IBM Plex Mono",monospace; text-align:right; white-space:nowrap; }
+  .bar-cell{ width:34%; }
+  .bar-track{ background:var(--line); border-radius:3px; height:14px; overflow:hidden; }
+  .bar-fill{ height:100%; background:#7C9A3C; border-radius:3px; }
+
   /* Over to you */
   .over-to-you{
     margin-top:46px;
@@ -1091,6 +1272,14 @@
       <a class="contents-card" href="#unit7">
         <span class="contents-num">7</span>
         <span class="contents-text"><strong>Legal aspects of marketing</strong><span>Intellectual property, copyright, the Consumer Protection Act</span></span>
+      </a>
+      <a class="contents-card" href="#unit8">
+        <span class="contents-num">8</span>
+        <span class="contents-text"><strong>Research 1</strong><span>Types of research; research methodology</span></span>
+      </a>
+      <a class="contents-card" href="#unit9">
+        <span class="contents-num">9</span>
+        <span class="contents-text"><strong>Research 2</strong><span>Describing survey results; trends and changes</span></span>
       </a>
     </div>
   </div>
@@ -2526,9 +2715,442 @@
   </div>
   </section>
 
+  <!-- ============ UNIT 8 ============ -->
+  <section id="unit8">
+
+    <div class="unit-hero">
+      <div class="unit-hero-inner">
+        <div class="unit-badge">8</div>
+        <div>
+          <p class="kicker">Unit 8</p>
+          <h1>Research 1</h1>
+        </div>
+      </div>
+    </div>
+
+  <div class="wrap">
+
+    <div class="sec-head"><div class="badge">A</div><h2>Types of research</h2></div>
+    <p class="lede"><strong>Marketing research</strong> is the process of gathering information about a market, analysing it and interpreting it. Although the term market research is often used to mean the same thing, technically it only refers to research into a specific market. <strong>Consumer research</strong> &ndash; used to discover <strong>behaviour patterns</strong> (how people act) and <strong>customer needs</strong> (see Unit 20) &ndash; is an essential element of marketing research. <strong>Motivation research</strong> investigates the psychological reasons why individuals buy specific types of merchandise, or why they respond to specific advertising appeals.</p>
+    <p class="lede">There are two main methods of consumer research:</p>
+    <ul class="term-list">
+      <li><strong>desk (desktop) research</strong> or <strong>secondary research</strong>: an analysis of the information you can find easily without leaving your desk. Examples include the internet, books, newspapers, magazines, and government statistics.</li>
+      <li><strong>field research</strong> or <strong>primary research</strong>: involves talking to people and finding out what they think about a market, a product, a business sector, etc. It is usually <strong>carried out</strong> by market research institutes.</li>
+    </ul>
+    <p class="lede">Consumer research can be either <strong>qualitative</strong> or <strong>quantitative</strong>. In qualitative research, small <strong>group discussions</strong> or in-depth interviews with consumers are used to understand a problem better. Quantitative research involves <strong>collecting</strong>, or <strong>gathering</strong>, large samples of <strong>data</strong> (for example, on how many people use different products), followed by <strong>statistical analysis</strong> &ndash; examining, or <strong>analysing</strong>, the data. Quantitative research is often used to investigate the findings from qualitative research.</p>
+
+    <div class="notes-box">
+      <div><b>Note:</b> The singular noun is (an) <b>analysis</b>, and the plural is <b>analyses</b>. <b>Data</b> is used as both an uncountable noun and as a plural noun. <i>The data is interesting. The data show interesting trends.</i> The activity of analysing data can also be referred to as <b>mining data</b>.</div>
+    </div>
+
+    <div class="sec-head"><div class="badge">B</div><h2>Research methodology</h2></div>
+    <p class="lede">A student has made notes while reading a book on marketing research techniques.</p>
+
+    <div class="notebook">
+      <p><span class="hl-key">Focus groups:</span> small groups from the <span class="hl">target group</span> plus one <span class="hl">moderator</span> to <span class="hl">mediate</span> or <span class="hl">run</span> the session. The moderator prepares questions for the session.</p>
+      <p><span class="hl-key">Package test:</span> used to test ideas for new packaging; could be in a focus group.</p>
+      <p><span class="hl-key">Taste test:</span> used to test what consumers think about new flavours.</p>
+      <p><span class="hl-key">Home test:</span> consumers try the products at home, in a real situation.</p>
+      <p>A <span class="hl">self-administered questionnaire</span> is <span class="hl">completed</span> (or <span class="hl">filled in</span>) by the respondent, and an <span class="hl">interviewer-administered questionnaire</span> is filled in on behalf of the respondent by an interviewer.</p>
+      <p><span class="hl-key">Telephone surveys</span> are carried out by telephoning the respondent and asking questions.</p>
+      <p>A <span class="hl-key">mail survey</span> is mailed to the respondent, who completes it and posts it back.</p>
+      <p><span class="hl-key">Online surveys</span> are administered on the internet.</p>
+      <p><span class="hl-key">Mystery shopping:</span> a person poses as a consumer and checks the level of service and hygiene in a restaurant, hotel or shop.</p>
+      <p><span class="hl-key">Omnibus surveys:</span> a market research institute <span class="hl">carries out</span> (or <span class="hl">conducts</span>) research for several companies at the same time. A long survey is given to respondents; some institutes have a <span class="hl">panel</span> of existing respondents who are accustomed to answering the surveys.</p>
+    </div>
+
+    <!-- Exercise 8.1 -->
+    <div class="exercise" id="ex22">
+      <h3><span class="exercise-num">8.1</span> Types of research</h3>
+      <p class="instructions">Match each type of research with the research problem it belongs to. Look at A and B opposite to help you.</p>
+
+      <div class="match-grid">
+        <div class="match-col">
+          <h4>Research problem</h4>
+          <div id="ex22-match-left"></div>
+        </div>
+        <div class="match-col">
+          <h4>Type of research</h4>
+          <div id="ex22-match-right"></div>
+        </div>
+      </div>
+
+      <div class="exercise-controls">
+        <button class="btn secondary" onclick="resetMatch('ex22')">Reset</button>
+        <span class="score" id="ex22-score"></span>
+      </div>
+    </div>
+
+    <!-- Exercise 8.2 -->
+    <div class="exercise" id="ex23">
+      <h3><span class="exercise-num">8.2</span> Complete the sentences</h3>
+      <p class="instructions">Complete the sentences. Look at B opposite to help you.</p>
+
+      <ol class="sentence-list" id="ex23-list">
+        <li>
+          <span class="qnum">1</span>
+          <span>A lot of marketing research institutes carry out <input class="blank" type="text" data-idx="0" autocomplete="off"> surveys. They ring people at home and ask them questions.</span>
+        </li>
+        <li>
+          <span class="qnum">2</span>
+          <span>A <input class="blank" type="text" data-idx="1" autocomplete="off"> is a small discussion group, led by a <input class="blank" type="text" data-idx="2" autocomplete="off"> who asks questions to get detailed and qualitative information.</span>
+        </li>
+        <li>
+          <span class="qnum">3</span>
+          <span>A marketing research institute may prepare a lengthy <input class="blank" type="text" data-idx="3" autocomplete="off"> survey which it posts to consumers at their homes. These <input class="blank" type="text" data-idx="4" autocomplete="off"> surveys have questions from several different companies on them.</span>
+        </li>
+        <li>
+          <span class="qnum">4</span>
+          <span>Some questionnaires are completed by the <input class="blank" type="text" data-idx="5" autocomplete="off"> (self-administered questionnaires) and some are completed by the interviewer <input class="blank" type="text" data-idx="6" autocomplete="off"> questionnaires.</span>
+        </li>
+        <li>
+          <span class="qnum">5</span>
+          <span><input class="blank" type="text" data-idx="7" autocomplete="off"> surveys are usually carried out in-store to assess the levels of service quality and cleanliness.</span>
+        </li>
+        <li>
+          <span class="qnum">6</span>
+          <span>A <input class="blank" type="text" data-idx="8" autocomplete="off"> test is designed to find out what consumers think about packaging, and a <input class="blank" type="text" data-idx="9" autocomplete="off"> test is to find out what they think about the flavour of a product.</span>
+        </li>
+      </ol>
+
+      <div class="exercise-controls">
+        <button class="btn" onclick="checkExercise('ex23')">Check answers</button>
+        <button class="btn secondary" onclick="revealExercise('ex23')">Reveal answers</button>
+        <button class="btn secondary" onclick="resetExercise('ex23')">Reset</button>
+        <span class="score" id="ex23-score"></span>
+      </div>
+    </div>
+
+    <!-- Exercise 8.3 -->
+    <div class="exercise" id="ex24">
+      <h3><span class="exercise-num">8.3</span> Cross out the incorrect sentence</h3>
+      <p class="instructions">Cross out the incorrect sentence in each group. Look at A and B opposite to help you.</p>
+
+      <ol class="pick-list" id="ex24-list"></ol>
+
+      <div class="exercise-controls">
+        <button class="btn" onclick="checkPick('ex24')">Check answers</button>
+        <button class="btn secondary" onclick="revealPick('ex24')">Reveal answers</button>
+        <button class="btn secondary" onclick="resetPick('ex24')">Reset</button>
+        <span class="score" id="ex24-score"></span>
+      </div>
+    </div>
+
+    <div class="over-to-you">
+      <div class="over-to-you-head"><h3>Over to you</h3></div>
+      <p>Think about how you would carry out market research for a completely new product (for example, a light bulb that works without electricity). What kind of research would you conduct during the development phase of the product, and what kind just before the product launch?</p>
+      <textarea id="notes8" placeholder="Type your notes here&hellip;"></textarea>
+      <div class="save-note">Saved automatically in this browser only &mdash; not shared with anyone.</div>
+    </div>
+
+    <div class="unit-bottom-bar">
+      <a href="#top" class="contents-chip"><span class="chip-icon">&larr;</span> Contents</a>
+    </div>
+  </div>
+  </section>
+
+  <!-- ============ UNIT 9 ============ -->
+  <section id="unit9">
+
+    <div class="unit-hero">
+      <div class="unit-hero-inner">
+        <div class="unit-badge">9</div>
+        <div>
+          <p class="kicker">Unit 9</p>
+          <h1>Research 2</h1>
+        </div>
+      </div>
+    </div>
+
+  <div class="wrap">
+
+    <div class="sec-head"><div class="badge">A</div><h2>Describing survey results</h2></div>
+    <p class="lede">There are number of different ways to talk about survey results.</p>
+
+    <div class="table-scroll">
+      <table class="data-table survey-table">
+        <tbody>
+          <tr>
+            <td class="col-head">
+              <ul>
+                <li>Recent research</li>
+                <li>The survey</li>
+                <li>The latest figures</li>
+                <li>The key findings</li>
+              </ul>
+            </td>
+            <td class="col-mid">
+              <ul>
+                <li>highlight(s)</li>
+                <li>indicate(s)</li>
+                <li>reveal(s)</li>
+                <li>show(s)</li>
+                <li>suggest(s)</li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li>the need to &hellip;</li>
+                <li>that the respondents feel strongly about &hellip;</li>
+                <li>that the trend is upward <span class="arrow">&uarr;</span> / downward <span class="arrow">&darr;</span> &hellip;</li>
+                <li>satisfaction with the service &ndash; people are happy with it.</li>
+                <li>dissatisfaction with the product range &ndash; people don&rsquo;t like it.</li>
+                <li>that our consumers would prefer to see &hellip;</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data-table survey-table">
+        <tbody>
+          <tr>
+            <td class="col-head">
+              <ul>
+                <li>A more 5%</li>
+                <li>Ten percent</li>
+                <li>Over half</li>
+                <li>Almost 60%</li>
+                <li>Nearly two thirds</li>
+              </ul>
+            </td>
+            <td class="col-mid">
+              <ul>
+                <li>of the respondents</li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li>said taste was very important.</li>
+                <li>claimed taste influenced their purchase.</li>
+                <li>cited taste as an important part of the decision to buy.</li>
+                <li>rated the new taste better than the old one.</li>
+                <li>thought the taste was much better.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notes-box">
+      <div><b>Note:</b> The <b>key findings</b> are the most important findings.</div>
+      <div>We use <i>mere</i> when we want to emphasize that the amount is not large, or not important.</div>
+      <div>For more information on talking about figures see Appendix III on page 110.</div>
+    </div>
+
+    <div class="sec-head"><div class="badge">B</div><h2>Understanding trends and changes</h2></div>
+    <p class="lede">Maggie Potters has just completed a survey of consumer ratings for a brand of mobile phones and is making a presentation to the phone manufacturers.</p>
+
+    <div class="chart">
+      <p class="chart-title">Consumer ratings of the product over a ten-year period</p>
+      <svg viewBox="0 0 580 330" role="img" aria-label="Line chart of approval ratings over ten years: 0, 20, 33, 31, 30, 38, 48, 60, 30, 15.">
+        <g class="grid-lines">
+          <line class="grid-line" x1="60" y1="270" x2="540" y2="270"></line>
+          <line class="grid-line" x1="60" y1="234.3" x2="540" y2="234.3"></line>
+          <line class="grid-line" x1="60" y1="198.6" x2="540" y2="198.6"></line>
+          <line class="grid-line" x1="60" y1="162.9" x2="540" y2="162.9"></line>
+          <line class="grid-line" x1="60" y1="127.1" x2="540" y2="127.1"></line>
+          <line class="grid-line" x1="60" y1="91.4" x2="540" y2="91.4"></line>
+          <line class="grid-line" x1="60" y1="55.7" x2="540" y2="55.7"></line>
+          <line class="grid-line" x1="60" y1="20" x2="540" y2="20"></line>
+        </g>
+        <g class="tick-labels">
+          <text class="tick" x="50" y="274" text-anchor="end">0</text>
+          <text class="tick" x="50" y="238.3" text-anchor="end">10</text>
+          <text class="tick" x="50" y="202.6" text-anchor="end">20</text>
+          <text class="tick" x="50" y="166.9" text-anchor="end">30</text>
+          <text class="tick" x="50" y="131.1" text-anchor="end">40</text>
+          <text class="tick" x="50" y="95.4" text-anchor="end">50</text>
+          <text class="tick" x="50" y="59.7" text-anchor="end">60</text>
+          <text class="tick" x="50" y="24" text-anchor="end">70</text>
+          <text class="tick" x="60" y="292" text-anchor="middle">1</text>
+          <text class="tick" x="112.2" y="292" text-anchor="middle">2</text>
+          <text class="tick" x="164.4" y="292" text-anchor="middle">3</text>
+          <text class="tick" x="216.7" y="292" text-anchor="middle">4</text>
+          <text class="tick" x="268.9" y="292" text-anchor="middle">5</text>
+          <text class="tick" x="321.1" y="292" text-anchor="middle">6</text>
+          <text class="tick" x="373.3" y="292" text-anchor="middle">7</text>
+          <text class="tick" x="425.6" y="292" text-anchor="middle">8</text>
+          <text class="tick" x="477.8" y="292" text-anchor="middle">9</text>
+          <text class="tick" x="530" y="292" text-anchor="middle">10</text>
+        </g>
+        <line class="axis-line" x1="60" y1="270" x2="540" y2="270"></line>
+        <line class="axis-line" x1="60" y1="20" x2="60" y2="270"></line>
+        <polygon class="series-fill" points="60,270 112.2,198.6 164.4,152.1 216.7,159.3 268.9,162.9 321.1,134.3 373.3,98.6 425.6,55.7 477.8,162.9 530,216.4 530,270 60,270"></polygon>
+        <polyline class="series" points="60,270 112.2,198.6 164.4,152.1 216.7,159.3 268.9,162.9 321.1,134.3 373.3,98.6 425.6,55.7 477.8,162.9 530,216.4"></polyline>
+        <g class="points">
+          <circle class="point" cx="60" cy="270" r="3.5"></circle>
+          <circle class="point" cx="112.2" cy="198.6" r="3.5"></circle>
+          <circle class="point" cx="164.4" cy="152.1" r="3.5"></circle>
+          <circle class="point" cx="216.7" cy="159.3" r="3.5"></circle>
+          <circle class="point" cx="268.9" cy="162.9" r="3.5"></circle>
+          <circle class="point" cx="321.1" cy="134.3" r="3.5"></circle>
+          <circle class="point" cx="373.3" cy="98.6" r="3.5"></circle>
+          <circle class="point" cx="425.6" cy="55.7" r="3.5"></circle>
+          <circle class="point" cx="477.8" cy="162.9" r="3.5"></circle>
+          <circle class="point" cx="530" cy="216.4" r="3.5"></circle>
+        </g>
+        <text class="axis-title" transform="translate(18,145) rotate(-90)" text-anchor="middle">Approval ratings</text>
+        <text class="axis-title" x="300" y="318" text-anchor="middle">Years</text>
+      </svg>
+    </div>
+
+    <div class="notes-box" style="font-size:1rem; line-height:1.8;">
+      <div>&lsquo;The graph shows consumer ratings of the product over a ten-year period. You can see that after the launch of the product the ratings rose to 33%. The trend was steady until the arrival of a major competitor in the market. This led to a <strong>slight fall</strong> in approval ratings. The relaunch of the brand invigorated the product and so you can see ratings rising to 60%, the ratings doubled. However, reports in the national press have had a negative effect on the brand image and approval ratings have <strong>plummeted</strong>. Compared to the same period last year, a <strong>significantly higher</strong> number of consumers have a low opinion of the product and the brand image. The percentage of dissatisfied respondents has trebled. Although this seems to be very negative, your initial <strong>guesses</strong>, your predictions before you had the figures, were much worse.&rsquo;</div>
+    </div>
+
+    <!-- Exercise 9.1 -->
+    <div class="exercise" id="ex25">
+      <h3><span class="exercise-num">9.1</span> Correct the mistakes</h3>
+      <p class="instructions">Read the extract from a survey of blog readers by Blogads, and correct any mistakes in the sentences below. Look at A opposite and Appendix III on page 110 to help you.</p>
+
+      <div class="site-window">
+        <div class="site-chrome">
+          <span class="site-dots"><span></span><span></span><span></span></span>
+          <span class="site-buttons"><span>&#9664;</span><span>&#9654;</span><span>&#8635;</span><span>+</span></span>
+          <span class="site-url">http://www.blogads.com</span>
+          <span class="site-search">&#9906;</span>
+        </div>
+        <div class="site-body">
+          <p><strong>Thanks to the 17,159 blog readers who responded to our survey!</strong></p>
+          <p>This survey shows that blog readers are older and more affluent than most optimistic <em>guesstimates</em>: 61% of blog readers responding to the survey are over 30, and 75% earn more than $45,000 a year.</p>
+          <p>Moreover, blog readers are even more cyber-active than we&rsquo;d hoped: 54% of their news consumption is online. 21% are themselves bloggers and 46% describe themselves as opinion makers. And, in the last six months, 50% have spent more than $50 online on books, and 47% have spent more than $500 online for plane tickets.</p>
+          <p>Blog readers are big media consumers: 21% subscribe to the New Yorker magazine, 15% to the Economist, 15% to Newsweek and 14% to the Atlantic Monthly. They are also far more male &ndash; 79%! &ndash; than we expected, versus 56% of NYTimes.com&rsquo;s readers.</p>
+        </div>
+      </div>
+
+      <ol class="fix-list" id="ex25-list"></ol>
+
+      <div class="exercise-controls">
+        <button class="btn" onclick="checkFix('ex25')">Check answers</button>
+        <button class="btn secondary" onclick="revealFix('ex25')">Reveal answers</button>
+        <button class="btn secondary" onclick="resetFix('ex25')">Reset</button>
+        <span class="score" id="ex25-score"></span>
+      </div>
+    </div>
+
+    <!-- Exercise 9.2 -->
+    <div class="exercise" id="ex26">
+      <h3><span class="exercise-num">9.2</span> Complete the description of the graph</h3>
+      <p class="instructions">Complete the description of the graph. Look at B opposite to help you.</p>
+
+      <div class="chart">
+        <p class="chart-title">Intentions to buy a new insurance policy</p>
+        <svg viewBox="0 0 580 320" role="img" aria-label="Line chart of intentions to buy over five years: 0 in 2000, about 250 in 2001, about 520 in 2002, about 420 in 2003 and 0 in 2004.">
+          <g class="grid-lines">
+            <line class="grid-line" x1="60" y1="250" x2="540" y2="250"></line>
+            <line class="grid-line" x1="60" y1="211.7" x2="540" y2="211.7"></line>
+            <line class="grid-line" x1="60" y1="173.3" x2="540" y2="173.3"></line>
+            <line class="grid-line" x1="60" y1="135" x2="540" y2="135"></line>
+            <line class="grid-line" x1="60" y1="96.7" x2="540" y2="96.7"></line>
+            <line class="grid-line" x1="60" y1="58.3" x2="540" y2="58.3"></line>
+            <line class="grid-line" x1="60" y1="20" x2="540" y2="20"></line>
+          </g>
+          <g class="tick-labels">
+            <text class="tick" x="50" y="254" text-anchor="end">0</text>
+            <text class="tick" x="50" y="215.7" text-anchor="end">100</text>
+            <text class="tick" x="50" y="177.3" text-anchor="end">200</text>
+            <text class="tick" x="50" y="139" text-anchor="end">300</text>
+            <text class="tick" x="50" y="100.7" text-anchor="end">400</text>
+            <text class="tick" x="50" y="62.3" text-anchor="end">500</text>
+            <text class="tick" x="50" y="24" text-anchor="end">600</text>
+            <text class="tick" x="60" y="272" text-anchor="middle">2000</text>
+            <text class="tick" x="177.5" y="272" text-anchor="middle">2001</text>
+            <text class="tick" x="295" y="272" text-anchor="middle">2002</text>
+            <text class="tick" x="412.5" y="272" text-anchor="middle">2003</text>
+            <text class="tick" x="530" y="272" text-anchor="middle">2004</text>
+          </g>
+          <line class="axis-line" x1="60" y1="250" x2="540" y2="250"></line>
+          <line class="axis-line" x1="60" y1="20" x2="60" y2="250"></line>
+          <polygon class="series-fill" points="60,250 177.5,154.2 295,50.7 412.5,89 530,250 530,250 60,250"></polygon>
+          <polyline class="series" points="60,250 177.5,154.2 295,50.7 412.5,89 530,250"></polyline>
+          <g class="points">
+            <circle class="point" cx="60" cy="250" r="3.5"></circle>
+            <circle class="point" cx="177.5" cy="154.2" r="3.5"></circle>
+            <circle class="point" cx="295" cy="50.7" r="3.5"></circle>
+            <circle class="point" cx="412.5" cy="89" r="3.5"></circle>
+            <circle class="point" cx="530" cy="250" r="3.5"></circle>
+          </g>
+          <text class="axis-title" transform="translate(18,135) rotate(-90)" text-anchor="middle">Approval ratings</text>
+          <text class="axis-title" x="300" y="302" text-anchor="middle">Years</text>
+        </svg>
+      </div>
+
+      <div class="passage-cloze">
+        <p>The graph represents intentions to buy (1) <input class="blank" type="text" data-idx="0" autocomplete="off"> a five-year period. The new insurance policy was launched in 2000. After the launch, the intention to buy (2) <input class="blank" type="text" data-idx="1" autocomplete="off"> sharply. A (3) <input class="blank" type="text" data-idx="2" autocomplete="off"> higher number of consumers expressed a strong interest in the policy. This upward trend was (4) <input class="blank" type="text" data-idx="3" autocomplete="off"> for a two-year (5) <input class="blank" type="text" data-idx="4" autocomplete="off">. In 2003 the company started to suffer from a damaged reputation, following the allegations of illegal trading on the stock market. This is reflected in the number of intentions to buy, which (6) <input class="blank" type="text" data-idx="5" autocomplete="off"> just before the company name was changed and the policy dropped.</p>
+      </div>
+
+      <div class="exercise-controls">
+        <button class="btn" onclick="checkExercise('ex26')">Check answers</button>
+        <button class="btn secondary" onclick="revealExercise('ex26')">Reveal answers</button>
+        <button class="btn secondary" onclick="resetExercise('ex26')">Reset</button>
+        <span class="score" id="ex26-score"></span>
+      </div>
+    </div>
+
+    <div class="over-to-you">
+      <div class="over-to-you-head"><h3>Over to you</h3></div>
+      <p>Look at this extract from the blog reader survey mentioned in 9.1 above. Describe the results of the survey as if to your team or manager.</p>
+      <div class="notes-box" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff; margin-top:0; margin-bottom:14px;">
+        <table class="bar-table">
+          <thead>
+            <tr>
+              <th scope="col">Have you clicked on a blog ad?</th>
+              <th scope="col" class="bar-cell"></th>
+              <th scope="col">Response percent</th>
+              <th scope="col">Response total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Yes</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:66.7%"></div></div></td>
+              <td class="num">66.7%</td>
+              <td class="num">10161</td>
+            </tr>
+            <tr>
+              <td>No</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:22.4%"></div></div></td>
+              <td class="num">22.4%</td>
+              <td class="num">3412</td>
+            </tr>
+            <tr>
+              <td>Can&rsquo;t recall</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:10.9%"></div></div></td>
+              <td class="num">10.9%</td>
+              <td class="num">1661</td>
+            </tr>
+            <tr>
+              <td>Total Respondents</td>
+              <td class="bar-cell"></td>
+              <td class="num"></td>
+              <td class="num">15234</td>
+            </tr>
+            <tr>
+              <td>(Skipped this question)</td>
+              <td class="bar-cell"></td>
+              <td class="num"></td>
+              <td class="num">1925</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <textarea id="notes9" placeholder="Type your notes here&hellip;"></textarea>
+      <div class="save-note">Saved automatically in this browser only &mdash; not shared with anyone.</div>
+    </div>
+
+    <div class="unit-bottom-bar">
+      <a href="#top" class="contents-chip"><span class="chip-icon">&larr;</span> Contents</a>
+    </div>
+  </div>
+  </section>
+
   <div class="wrap">
     <footer>
-      Units 1&ndash;7 &mdash; The marketing mix, SWOT analysis, marketing strategy and the marketing plan, marketing ethics, the market environment, and legal aspects of marketing. Reading text, vocabulary lists and exercises digitised from the source pages for interactive study. Exercises support checking, revealing and resetting answers; the &ldquo;Over to you&rdquo; notes are saved in this browser only.
+      Units 1&ndash;9 &mdash; The marketing mix, SWOT analysis, marketing strategy and the marketing plan, marketing ethics, the market environment, legal aspects of marketing, and research. Reading text, vocabulary lists and exercises digitised from the source pages for interactive study. Exercises support checking, revealing and resetting answers; the &ldquo;Over to you&rdquo; notes are saved in this browser only.
     </footer>
   </div>
 
@@ -2636,6 +3258,20 @@
         { key:'i',   label:'Claim against the manufacturer under the Consumer Protection Act 1987.', tag:'i' },
         { key:'ii',  label:'Contact the trading standards officer.', tag:'ii' },
         { key:'iii', label:'You are legally entitled to goods of a satisfactory quality.', tag:'iii' }
+      ]
+    },
+    ex22: {
+      left: [
+        { id:1, text:'The R&amp;D department want to know why people buy mobile phones so that they can develop a new model that answers all the major needs.', answer:'motivation' },
+        { id:2, text:'The design team want to know how consumers feel about the new layout of the company website before they finalize and launch the new homepage.', answer:'qualitative' },
+        { id:3, text:'A manager wants to have financial data on her company, her competitors and the economy in general.', answer:'desktop' },
+        { id:4, text:'The marketing team want to have a lot of data on their consumers: age, shopping habits, email address, etc.', answer:'quantitative' }
+      ],
+      right: [
+        { key:'desktop',       label:'desktop + secondary',   tag:'a' },
+        { key:'qualitative',   label:'qualitative + field',   tag:'b' },
+        { key:'motivation',    label:'motivation + primary',  tag:'c' },
+        { key:'quantitative',  label:'quantitative + primary',tag:'d' }
       ]
     }
   };
@@ -2797,6 +3433,30 @@
         { answers:['enforcement'] },
         { answers:['entitled'] },
         { answers:['satisfactory'] }
+      ]
+    },
+    ex23: {
+      qs: [
+        { answers:['telephone'] },
+        { answers:['focus group'] },
+        { answers:['moderator'] },
+        { answers:['mail'] },
+        { answers:['omnibus'] },
+        { answers:['respondent'] },
+        { answers:['interviewer-administered'] },
+        { answers:['mystery shopper'] },
+        { answers:['package'] },
+        { answers:['taste'] }
+      ]
+    },
+    ex26: {
+      qs: [
+        { answers:['over'] },
+        { answers:['rose'] },
+        { answers:['significantly'] },
+        { answers:['stable'] },
+        { answers:['period'] },
+        { answers:['plummeted'] }
       ]
     }
   };
@@ -3080,6 +3740,7 @@
   renderMatch('ex11b');
   renderMatch('ex17b');
   renderMatch('ex21b');
+  renderMatch('ex22');
 
   /* ---------------- Classification (1.3) ---------------- */
   const classifyState = { ex3:{ placed:{} }, ex4:{ placed:{} } };
@@ -3634,8 +4295,247 @@
   }
   renderSel('ex20');
 
+  /* ------------------------------------------------------------------
+     Exercise 8.3 — cross out the incorrect sentence in each group.
+     Each group offers three sentences; one is wrong.
+     ------------------------------------------------------------------ */
+  const PICK = {
+    ex24: {
+      groups: [
+        { options:['We carried out the research last week.','We conducted the research last week.','We collected the research last week.'], answer:2 },
+        { options:['The respondents completed a questionnaire.','The respondents analysed a questionnaire.','The respondents filled in a questionnaire.'], answer:1 },
+        { options:['We must run the data quickly.','We must collect the data quickly.','We must gather the data quickly.'], answer:0 },
+        { options:['It can take a long time to mine data.','It can take a long time to carry out data.','It can take a long time to analyse data.'], answer:1 },
+        { options:['We are filling in three focus groups.','We are mediating three focus groups.','We are running three focus groups.'], answer:0 }
+      ]
+    }
+  };
+  const pickState = { ex24:{} };
+
+  function renderPick(exId){
+    const cfg = PICK[exId];
+    const st = pickState[exId];
+    const list = document.getElementById(exId+'-list');
+    list.innerHTML = '';
+    cfg.groups.forEach((group, gi)=>{
+      const li = document.createElement('li');
+      li.className = 'pick-group';
+      li.dataset.idx = gi;
+
+      const head = document.createElement('div');
+      head.className = 'pick-head';
+      head.textContent = 'Group ' + (gi+1);
+      li.appendChild(head);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'pick-options';
+      group.options.forEach((text, oi)=>{
+        const row = document.createElement('div');
+        row.className = 'pick-option';
+        const letter = document.createElement('span');
+        letter.className = 'opt-letter';
+        letter.textContent = 'abc'[oi];
+        const body = document.createElement('span');
+        body.className = 'opt-body';
+        body.textContent = text;
+        body.onclick = ()=>{
+          st[gi] = oi;
+          wrap.querySelectorAll('.opt-body').forEach(b=>b.classList.remove('selected','correct','incorrect'));
+          body.classList.add('selected');
+        };
+        row.appendChild(letter);
+        row.appendChild(body);
+        wrap.appendChild(row);
+      });
+      li.appendChild(wrap);
+      list.appendChild(li);
+    });
+  }
+  function pickBodies(exId, gi){
+    return document.querySelectorAll('#'+exId+'-list .pick-group[data-idx="'+gi+'"] .opt-body');
+  }
+  function checkPick(exId){
+    const cfg = PICK[exId];
+    const st = pickState[exId];
+    let correct = 0;
+    cfg.groups.forEach((group, gi)=>{
+      const bodies = pickBodies(exId, gi);
+      bodies.forEach(b=>b.classList.remove('correct','incorrect'));
+      const chosen = st[gi];
+      if(chosen === undefined || chosen === null) return;
+      if(chosen === group.answer){
+        correct++;
+        bodies[chosen].classList.add('correct');
+      } else {
+        bodies[chosen].classList.add('incorrect');
+      }
+    });
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = correct+' / '+cfg.groups.length+' correct';
+    scoreEl.classList.toggle('done', correct===cfg.groups.length);
+  }
+  function revealPick(exId){
+    const cfg = PICK[exId];
+    const st = pickState[exId];
+    cfg.groups.forEach((group, gi)=>{
+      st[gi] = group.answer;
+      const bodies = pickBodies(exId, gi);
+      bodies.forEach(b=>b.classList.remove('selected','incorrect'));
+      bodies[group.answer].classList.add('correct');
+    });
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = 'Answers revealed';
+    scoreEl.classList.add('done');
+  }
+  function resetPick(exId){
+    pickState[exId] = {};
+    renderPick(exId);
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = '';
+    scoreEl.classList.remove('done');
+  }
+  renderPick('ex24');
+
+  /* ------------------------------------------------------------------
+     Exercise 9.1 — correct the mistakes. The phrase that is wrong is
+     highlighted; the learner picks the replacement.
+     ------------------------------------------------------------------ */
+  const FIX = {
+    ex25: {
+      items: [
+        {
+          before:'Three quarters',
+          after:' of the respondents earn more than $45,000 a year.',
+          options:['no mistake – the sentence is correct','Three fifths','Nearly half'],
+          answer:0,
+          corrected:'The sentence is correct: <em>Three quarters of the respondents earn more than $45,000 a year.</em>'
+        },
+        {
+          before:'Almost half',
+          after:' of their news consumption is online.',
+          options:['Almost half','Over half','Nearly half'],
+          answer:1,
+          corrected:'<em>Over half of their news consumption is online.</em>'
+        },
+        {
+          before:'A mere 79%',
+          after:' of respondents are male.',
+          options:['A mere 79%','79%','A mere 21%'],
+          answer:1,
+          corrected:'<em>79% of respondents are male.</em>'
+        },
+        {
+          before:'One out of two',
+          after:' respondents has spent more than $50 online on books.',
+          options:['no mistake – the sentence is correct','One in two','Two out of three'],
+          answer:0,
+          corrected:'The sentence is correct: <em>One out of two respondents has spent more than $50 online on books.</em>'
+        },
+        {
+          before:'The survey suggests that all bloggers',
+          after:' are over 30.',
+          options:['all bloggers','nearly two thirds of bloggers','no bloggers'],
+          answer:1,
+          corrected:'<em>The survey suggests that nearly two thirds of bloggers are over 30.</em>'
+        }
+      ]
+    }
+  };
+
+  function renderFix(exId){
+    const cfg = FIX[exId];
+    const list = document.getElementById(exId+'-list');
+    list.innerHTML = '';
+    cfg.items.forEach((item, ii)=>{
+      const li = document.createElement('li');
+      li.className = 'fix-item';
+      li.dataset.idx = ii;
+
+      const sentence = document.createElement('p');
+      sentence.className = 'fix-sentence';
+      const qnum = document.createElement('span');
+      qnum.className = 'qnum';
+      qnum.textContent = ii+1;
+      const mark = document.createElement('span');
+      mark.className = 'fix-mark';
+      mark.textContent = item.before;
+      sentence.appendChild(qnum);
+      sentence.appendChild(mark);
+      sentence.appendChild(document.createTextNode(item.after));
+      li.appendChild(sentence);
+
+      const row = document.createElement('div');
+      row.className = 'fix-row';
+      const label = document.createElement('label');
+      label.setAttribute('for', exId+'-sel-'+ii);
+      label.textContent = 'Correction';
+      const sel = document.createElement('select');
+      sel.id = exId+'-sel-'+ii;
+      sel.dataset.idx = ii;
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = '— choose —';
+      sel.appendChild(placeholder);
+      item.options.forEach((text, oi)=>{
+        const opt = document.createElement('option');
+        opt.value = oi;
+        opt.textContent = text;
+        sel.appendChild(opt);
+      });
+      row.appendChild(label);
+      row.appendChild(sel);
+      li.appendChild(row);
+
+      const answer = document.createElement('div');
+      answer.className = 'fix-answer';
+      answer.id = exId+'-ans-'+ii;
+      li.appendChild(answer);
+
+      list.appendChild(li);
+    });
+  }
+  function checkFix(exId){
+    const cfg = FIX[exId];
+    let correct = 0;
+    cfg.items.forEach((item, ii)=>{
+      const sel = document.querySelector('#'+exId+'-sel-'+ii);
+      sel.classList.remove('correct','incorrect');
+      if(sel.value === '') return;
+      if(+sel.value === item.answer){
+        correct++;
+        sel.classList.add('correct');
+      } else {
+        sel.classList.add('incorrect');
+      }
+    });
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = correct+' / '+cfg.items.length+' correct';
+    scoreEl.classList.toggle('done', correct===cfg.items.length);
+  }
+  function revealFix(exId){
+    const cfg = FIX[exId];
+    cfg.items.forEach((item, ii)=>{
+      const sel = document.querySelector('#'+exId+'-sel-'+ii);
+      sel.value = item.answer;
+      sel.classList.remove('incorrect');
+      sel.classList.add('correct');
+      const answer = document.getElementById(exId+'-ans-'+ii);
+      answer.innerHTML = item.corrected;
+    });
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = 'Answers revealed';
+    scoreEl.classList.add('done');
+  }
+  function resetFix(exId){
+    renderFix(exId);
+    const scoreEl = document.getElementById(exId+'-score');
+    scoreEl.textContent = '';
+    scoreEl.classList.remove('done');
+  }
+  renderFix('ex25');
+
   /* ---------------- Notes autosave (per unit) ---------------- */
-  [['notes1','marketing-unit1-notes'], ['notes2','marketing-unit2-notes'], ['notes3','marketing-unit3-notes'], ['notes4','marketing-unit4-notes'], ['notes5','marketing-unit5-notes'], ['notes6','marketing-unit6-notes'], ['notes7','marketing-unit7-notes']].forEach(([id,key])=>{
+  [['notes1','marketing-unit1-notes'], ['notes2','marketing-unit2-notes'], ['notes3','marketing-unit3-notes'], ['notes4','marketing-unit4-notes'], ['notes5','marketing-unit5-notes'], ['notes6','marketing-unit6-notes'], ['notes7','marketing-unit7-notes'], ['notes8','marketing-unit8-notes'], ['notes9','marketing-unit9-notes']].forEach(([id,key])=>{
     try{
       const el = document.getElementById(id);
       const saved = localStorage.getItem(key);

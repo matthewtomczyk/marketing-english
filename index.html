@@ -1099,6 +1099,13 @@
   .chart .series-fill{ fill:var(--chart); opacity:.10; }
   .chart .point{ fill:var(--paper); stroke:var(--chart); stroke-width:2.5; }
 
+  /* Full-width audio player in a note box (Unit 8) */
+  .note-audio{
+    display:block;
+    width:100%;
+    margin:0;
+  }
+
   /* Choose-the-odd-one-out groups (8.3) */
   .pick-list{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:16px; }
   .pick-group{
@@ -2697,7 +2704,7 @@
     <div class="notes-box">
       <div><b>Note:</b> The singular noun is (an) <b>analysis</b>, and the plural is <b>analyses</b>. <b>Data</b> is used as both an uncountable noun and as a plural noun. <i>The data is interesting. The data show interesting trends.</i> The activity of analysing data can also be referred to as <b>mining data</b>.</div>
       <div>
-        <audio controls preload="none" src="images/analysis.wav">
+        <audio class="note-audio" controls preload="none" src="images/analysis.wav">
           Your browser does not support the audio element. <a href="images/analysis.wav">Download the audio</a>.
         </audio>
       </div>

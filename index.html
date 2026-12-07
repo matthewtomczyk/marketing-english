@@ -2126,7 +2126,7 @@
     <!-- Exercise 5.1 -->
     <div class="exercise" id="ex13">
       <h3><span class="exercise-num">5.1</span> Word combinations</h3>
-      <p class="instructions">Make word combinations using a word from each box. Two words can be used twice. Look at A and B opposite to help you.</p>
+      <p class="instructions">Make word combinations using a word from each box. The first word of each combination is given &ndash; write the second word. Two words can be used twice. Look at A and B opposite to help you.</p>
 
       <div class="word-boxes">
         <div class="word-box">
@@ -2156,14 +2156,14 @@
       </div>
 
       <ol class="combo-rows" id="ex13-list">
-        <li><span class="qnum">1</span><input class="blank" type="text" data-idx="0" autocomplete="off"><input class="blank" type="text" data-idx="1" autocomplete="off"></li>
-        <li><span class="qnum">2</span><input class="blank" type="text" data-idx="2" autocomplete="off"><input class="blank" type="text" data-idx="3" autocomplete="off"></li>
-        <li><span class="qnum">3</span><input class="blank" type="text" data-idx="4" autocomplete="off"><input class="blank" type="text" data-idx="5" autocomplete="off"></li>
-        <li><span class="qnum">4</span><input class="blank" type="text" data-idx="6" autocomplete="off"><input class="blank" type="text" data-idx="7" autocomplete="off"></li>
-        <li><span class="qnum">5</span><input class="blank" type="text" data-idx="8" autocomplete="off"><input class="blank" type="text" data-idx="9" autocomplete="off"></li>
-        <li><span class="qnum">6</span><input class="blank" type="text" data-idx="10" autocomplete="off"><input class="blank" type="text" data-idx="11" autocomplete="off"></li>
-        <li><span class="qnum">7</span><input class="blank" type="text" data-idx="12" autocomplete="off"><input class="blank" type="text" data-idx="13" autocomplete="off"></li>
-        <li><span class="qnum">8</span><input class="blank" type="text" data-idx="14" autocomplete="off"><input class="blank" type="text" data-idx="15" autocomplete="off"></li>
+        <li><span class="qnum">1</span><span class="stem">animal</span><input class="blank" type="text" data-idx="0" autocomplete="off"></li>
+        <li><span class="qnum">2</span><span class="stem">donate</span><input class="blank" type="text" data-idx="1" autocomplete="off"></li>
+        <li><span class="qnum">3</span><span class="stem">environmental</span><input class="blank" type="text" data-idx="2" autocomplete="off"></li>
+        <li><span class="qnum">4</span><span class="stem">environmental</span><input class="blank" type="text" data-idx="3" autocomplete="off"></li>
+        <li><span class="qnum">5</span><span class="stem">mutually</span><input class="blank" type="text" data-idx="4" autocomplete="off"></li>
+        <li><span class="qnum">6</span><span class="stem">responsible</span><input class="blank" type="text" data-idx="5" autocomplete="off"></li>
+        <li><span class="qnum">7</span><span class="stem">social</span><input class="blank" type="text" data-idx="6" autocomplete="off"></li>
+        <li><span class="qnum">8</span><span class="stem">socially</span><input class="blank" type="text" data-idx="7" autocomplete="off"></li>
       </ol>
 
       <div class="exercise-controls">
@@ -2217,8 +2217,8 @@
 
     <!-- Exercise 5.3 -->
     <div class="exercise" id="ex15">
-      <h3><span class="exercise-num">5.3</span> Related forms and word stress</h3>
-      <p class="instructions">Complete the table with words from A and B opposite and related forms. Put a stress mark in front of the stressed syllable in each word. The first one has been done for you.</p>
+      <h3><span class="exercise-num">5.3</span> Related forms</h3>
+      <p class="instructions">Complete the table with words from A and B opposite and related forms. The first one has been done for you.</p>
 
       <div class="table-scroll" id="ex15-table">
         <table class="data-table word-table">
@@ -2231,7 +2231,7 @@
           </thead>
           <tbody>
             <tr>
-              <td class="given" data-col="Noun">en'vironment</td>
+              <td class="given" data-col="Noun">environment</td>
               <td data-col="Adjective"><input class="blank" type="text" data-idx="0" autocomplete="off"></td>
               <td data-col="Adverb"><input class="blank" type="text" data-idx="1" autocomplete="off"></td>
             </tr>
@@ -3358,14 +3358,14 @@
     },
     ex13: {
       qs: [
-        { answers:['animal'] },   { answers:['testing'] },
-        { answers:['donate'] },   { answers:['money'] },
-        { answers:['environmental'] }, { answers:['problems'] },
-        { answers:['environmental'] }, { answers:['sustainability'] },
-        { answers:['mutually'] }, { answers:['beneficial'] },
-        { answers:['responsible'] }, { answers:['purchasing'] },
-        { answers:['social'] },   { answers:['problems'] },
-        { answers:['socially'] }, { answers:['responsible'] }
+        { answers:['testing'] },
+        { answers:['money'] },
+        { answers:['problems'] },
+        { answers:['sustainability'] },
+        { answers:['beneficial'] },
+        { answers:['purchasing'] },
+        { answers:['problems'] },
+        { answers:['responsible'] }
       ]
     },
     ex14: {
@@ -3385,13 +3385,13 @@
     },
     ex15: {
       qs: [
-        { answers:["environ'mental"] },
-        { answers:["environ'mentally"] },
-        { answers:["responsi'bility"] },
-        { answers:["re'sponsible"] },
-        { answers:["'social"] },
-        { answers:["sustaina'bility"] },
-        { answers:["su'stainable"] }
+        { answers:['environmental'] },
+        { answers:['environmentally'] },
+        { answers:['responsibility'] },
+        { answers:['responsible'] },
+        { answers:['social'] },
+        { answers:['sustainability'] },
+        { answers:['sustainable'] }
       ]
     },
     ex17: {
@@ -4036,26 +4036,21 @@
   renderTag('ex14b');
 
   /* ---------------- Word-combination exercise (5.1) ----------------
-     Each row holds two blanks: a word from box 1 and a word from box 2.
-     The score counts whole combinations, not individual blanks. */
+     Each row gives the first word of the combination; the student only
+     writes the second word, so the row is the unit of scoring. */
   function checkCombos(exId){
     const inputs = document.querySelectorAll('#'+exId+' .blank');
-    const total = inputs.length/2;
     let correct = 0;
-    for(let i=0; i<total; i++){
-      const a = inputs[i*2], b = inputs[i*2+1];
-      const okA = altSet(EX[exId].qs[i*2].answers).includes(normalize(a.value));
-      const okB = altSet(EX[exId].qs[i*2+1].answers).includes(normalize(b.value));
-      [[a,okA],[b,okB]].forEach(([el,ok])=>{
-        el.classList.remove('correct','incorrect');
-        if(ok) el.classList.add('correct');
-        else if(el.value) el.classList.add('incorrect');
-      });
-      if(okA && okB) correct++;
-    }
+    inputs.forEach((inp,i)=>{
+      const ok = altSet(EX[exId].qs[i].answers).includes(normalize(inp.value));
+      inp.classList.remove('correct','incorrect');
+      if(ok) inp.classList.add('correct');
+      else if(inp.value) inp.classList.add('incorrect');
+      if(ok) correct++;
+    });
     const scoreEl = document.getElementById(exId+'-score');
-    scoreEl.textContent = correct+' / '+total+' correct';
-    scoreEl.classList.toggle('done', correct===total);
+    scoreEl.textContent = correct+' / '+inputs.length+' correct';
+    scoreEl.classList.toggle('done', correct===inputs.length);
   }
   function revealCombos(exId){
     const inputs = document.querySelectorAll('#'+exId+' .blank');
